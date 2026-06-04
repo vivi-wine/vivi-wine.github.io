@@ -1,0 +1,128 @@
+import { useEffect, useState } from "react";
+
+export function Nav() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 80);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  const links = [
+    { label: "Atmos", href: "#atmos" },
+    { label: "Air & Light", href: "#technology" },
+    { label: "Benefits", href: "#benefits" },
+    { label: "Story", href: "#story" },
+    { label: "Pre-order", href: "#preorder" },
+  ];
+
+  return (
+    <>
+      <header
+        data-site-header
+        className={`fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-700 ${
+          open
+            ? "border-[color:var(--cream)]/15 text-[color:var(--cream)]"
+            : scrolled
+              ? "border-[color:var(--ink)]/12 bg-[color:var(--cream)]/45 text-[color:var(--ink)] backdrop-blur-2xl"
+              : "border-[color:var(--ink)]/12 text-[color:var(--cream)]"
+        }`}
+      >
+        <div className="h-16 md:h-[72px] px-4 md:px-5 flex items-center justify-between">
+          <a
+            href="#top"
+            onClick={() => setOpen(false)}
+            className="wordmark text-[13px] md:text-[15px]"
+          >
+            AYOCIN
+          </a>
+
+          <div className="hidden lg:flex items-center gap-8 font-mono text-[10px] uppercase tracking-[0.16em]">
+            {links.slice(0, 4).map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="opacity-80 transition-opacity hover:opacity-100"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((value) => !value)}
+            className="relative grid size-10 place-items-center rounded-full border border-current/70 transition-transform duration-500 hover:scale-105"
+          >
+            <span
+              className={`absolute h-px w-4 bg-current transition-transform duration-500 ${
+                open ? "translate-y-0 rotate-45" : "-translate-y-1.5"
+              }`}
+            />
+            <span
+              className={`absolute h-px w-4 bg-current transition-transform duration-500 ${
+                open ? "translate-y-0 -rotate-45" : "translate-y-1.5"
+              }`}
+            />
+          </button>
+        </div>
+      </header>
+
+      <div
+        aria-hidden={!open}
+        className={`fixed inset-0 z-40 bg-[color:var(--menu-brown)] text-[color:var(--cream)] transition-transform duration-[900ms] ease-[cubic-bezier(0.76,0,0.24,1)] ${
+          open ? "translate-y-0" : "-translate-y-full"
+        }`}
+      >
+        <nav className="flex min-h-screen flex-col justify-between px-4 pb-8 pt-28 md:px-5 md:pt-32">
+          <div className="space-y-1">
+            {links.map((link, index) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className={`block origin-left text-[clamp(34px,5vw,72px)] font-medium leading-[1.05] tracking-[-0.02em] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:translate-x-3 ${
+                  open ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+                }`}
+                style={{ transitionDelay: open ? `${160 + index * 75}ms` : "0ms" }}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+
+          <div className="grid gap-8 border-t border-[color:var(--cream)]/15 pt-8 md:grid-cols-[auto_1fr_auto] md:items-end">
+            <a
+              href="#preorder"
+              onClick={() => setOpen(false)}
+              className="group inline-flex w-fit items-center gap-4 rounded-full border border-[color:var(--cream)]/60 bg-[color:var(--cream)] px-5 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[color:var(--menu-brown)]"
+            >
+              Pre-order now
+              <span className="grid size-9 place-items-center rounded-full bg-[color:var(--menu-brown)] text-[color:var(--cream)] transition-transform duration-500 group-hover:translate-x-1">
+                →
+              </span>
+            </a>
+            <p className="max-w-sm font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-[color:var(--cream)]/45">
+              © 2025. AYOCIN. All rights reserved
+            </p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[color:var(--cream)]/45">
+              Amsterdam / Europe
+            </p>
+          </div>
+        </nav>
+      </div>
+    </>
+  );
+}
