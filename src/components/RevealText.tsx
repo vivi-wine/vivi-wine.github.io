@@ -44,7 +44,10 @@ export function RevealText({ text, className = "", as = "h2", stagger = 0.06, de
   return (
     <Tag ref={ref as never} className={className}>
       {text.split(" ").map((w, i) => (
-        <span key={i} className="inline-block overflow-hidden align-bottom mr-[0.22em] last:mr-0">
+        <span
+          key={i}
+          className="mr-[0.22em] inline-block overflow-hidden py-[0.08em] align-bottom last:mr-0"
+        >
           <span data-word className="inline-block will-change-transform">
             {w}
           </span>

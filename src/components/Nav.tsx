@@ -20,8 +20,9 @@ export function Nav() {
 
   const links = [
     { label: "Prodotti", href: "#prodotti" },
-    { label: "Benefici", href: "#benefici" },
+    { label: "App", href: "#app" },
     { label: "Tecnologia", href: "#tecnologia" },
+    { label: "Benefici", href: "#benefici" },
     { label: "Storia", href: "#storia" },
     { label: "Contatti", href: "#contatti" },
   ];
@@ -47,8 +48,8 @@ export function Nav() {
             VIVI
           </a>
 
-          <div className="hidden lg:flex items-center gap-8 font-mono text-[10px] uppercase tracking-[0.16em]">
-            {links.slice(0, 4).map((link) => (
+          <div className="hidden lg:flex items-center gap-7 font-mono text-[10px] uppercase tracking-[0.16em]">
+            {links.slice(0, 5).map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -87,20 +88,49 @@ export function Nav() {
         }`}
       >
         <nav className="flex min-h-screen flex-col justify-between px-4 pb-8 pt-28 md:px-5 md:pt-32">
-          <div className="space-y-1">
-            {links.map((link, index) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className={`block origin-left text-[clamp(34px,5vw,72px)] font-medium leading-[1.05] tracking-[-0.02em] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:translate-x-3 ${
-                  open ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
-                }`}
-                style={{ transitionDelay: open ? `${160 + index * 75}ms` : "0ms" }}
-              >
-                {link.label}
-              </a>
-            ))}
+          <div className="grid gap-10 lg:grid-cols-[1fr_340px] lg:items-start">
+            <div className="space-y-1">
+              {links.map((link, index) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className={`block origin-left text-[clamp(34px,5vw,72px)] font-medium leading-[1.05] tracking-[-0.02em] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:translate-x-3 ${
+                    open ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+                  }`}
+                  style={{ transitionDelay: open ? `${160 + index * 75}ms` : "0ms" }}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+
+            <aside
+              className={`rounded-sm border border-[color:var(--cream)]/14 bg-[color:var(--cream)]/8 p-5 transition-all duration-700 ${
+                open ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+              }`}
+              style={{ transitionDelay: open ? "520ms" : "0ms" }}
+            >
+              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[color:var(--cream)]/50">
+                Percorso lista d'attesa
+              </div>
+              <div className="mt-7 space-y-4">
+                {[
+                  "Lasci il contatto del locale",
+                  "Ricevi priorita sul primo lotto",
+                  "Prenoti demo, formazione e zona",
+                ].map((step, index) => (
+                  <div key={step} className="flex gap-3">
+                    <span className="font-mono text-[11px] text-[color:var(--cream)]/42">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <p className="text-[14px] leading-[1.35] text-[color:var(--cream)]/78">
+                      {step}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </aside>
           </div>
 
           <div className="grid gap-8 border-t border-[color:var(--cream)]/15 pt-8 md:grid-cols-[auto_1fr_auto] md:items-end">
