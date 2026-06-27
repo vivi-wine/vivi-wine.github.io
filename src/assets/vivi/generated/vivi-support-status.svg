@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Cruscotto assistenza e stato dispositivo VIVI</title>
+  <desc id="desc">Un cruscotto di assistenza con stato del dispositivo, sincronizzazione applicazione e prossimi controlli.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d7e2e7"/>
+      <stop offset="1" stop-color="#fbf2df"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#321627"/>
+      <stop offset="1" stop-color="#17151b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0cf86"/>
+      <stop offset="1" stop-color="#b68137"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <text x="78" y="112" fill="#2d2037" font-family="Inter, Arial, sans-serif" font-size="24" letter-spacing="7">ASSISTENZA</text>
+  <text x="78" y="178" fill="#2d2037" font-family="Inter, Arial, sans-serif" font-size="58" font-weight="800">Stato aggiornato</text>
+  <rect x="86" y="246" width="666" height="508" rx="32" fill="url(#dark)"/>
+  <rect x="136" y="314" width="260" height="116" rx="22" fill="#fbf2df" opacity=".92"/>
+  <text x="166" y="360" fill="#34203a" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800">Controllo dispositivo</text>
+  <text x="166" y="398" fill="#23864f" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="800">Pronto</text>
+  <rect x="446" y="314" width="260" height="116" rx="22" fill="#fbf2df" opacity=".84"/>
+  <text x="476" y="360" fill="#34203a" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800">Applicazione sincronizzata</text>
+  <text x="476" y="398" fill="#23864f" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="800">Attiva</text>
+  <rect x="136" y="480" width="570" height="180" rx="24" fill="#fbf2df" opacity=".12"/>
+  <text x="172" y="536" fill="#fbf2df" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="800">Richieste aperte</text>
+  <text x="172" y="594" fill="#d4c7cc" font-family="Inter, Arial, sans-serif" font-size="20">Nessuna anomalia critica</text>
+  <text x="172" y="632" fill="#d4c7cc" font-family="Inter, Arial, sans-serif" font-size="20">Prossimo passaggio: venerdì 10:30</text>
+  <g transform="translate(858 282)">
+    <path d="M86 0c42 0 72 32 72 76v318c0 48-34 84-80 84H36c-46 0-80-36-80-84V76C-44 32-14 0 28 0z" fill="#111"/>
+    <path d="M46 0h56c14 0 26 12 26 26v420c0 14-12 26-26 26H46z" fill="url(#gold)"/>
+    <rect x="76" y="110" width="48" height="178" fill="#222227"/>
+    <text x="76" y="68" text-anchor="middle" fill="#22120d" font-family="Georgia, serif" font-size="48">V</text>
+    <text x="52" y="418" text-anchor="middle" fill="#d9ad55" font-family="Georgia, serif" font-size="25">Vivi</text>
+  </g>
+</svg>

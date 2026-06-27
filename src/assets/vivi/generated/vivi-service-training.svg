@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Scena formazione squadra VIVI</title>
+  <desc id="desc">Una scena di formazione per la squadra di sala con dispositivo VIVI e verifica applicazione.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7eddb"/>
+      <stop offset="1" stop-color="#d6e2e8"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0cf86"/>
+      <stop offset="1" stop-color="#b68137"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect x="0" y="610" width="1200" height="290" fill="#5a3928" opacity=".2"/>
+  <text x="78" y="112" fill="#2d2037" font-family="Inter, Arial, sans-serif" font-size="24" letter-spacing="7">FORMAZIONE</text>
+  <text x="78" y="178" fill="#2d2037" font-family="Inter, Arial, sans-serif" font-size="58" font-weight="800">Attivazione nel servizio</text>
+  <g transform="translate(120 290)">
+    <rect x="0" y="242" width="420" height="72" rx="20" fill="#6f4930" opacity=".45"/>
+    <circle cx="80" cy="70" r="54" fill="#3f2635"/>
+    <rect x="24" y="128" width="112" height="168" rx="44" fill="#2d2037"/>
+    <circle cx="256" cy="70" r="54" fill="#2d2037"/>
+    <rect x="200" y="128" width="112" height="168" rx="44" fill="#4b2a24"/>
+    <rect x="330" y="88" width="170" height="260" rx="22" fill="#151419"/>
+    <text x="365" y="148" fill="#fbf2df" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="800">Verifica</text>
+    <text x="365" y="206" fill="#fbf2df" font-family="Inter, Arial, sans-serif" font-size="18">✓ Connessione</text>
+    <text x="365" y="250" fill="#fbf2df" font-family="Inter, Arial, sans-serif" font-size="18">✓ Primo calice</text>
+    <text x="365" y="294" fill="#fbf2df" font-family="Inter, Arial, sans-serif" font-size="18">✓ Squadra pronta</text>
+  </g>
+  <g transform="translate(760 260)">
+    <path d="M92 0c42 0 72 32 72 76v318c0 48-34 84-80 84H42c-46 0-80-36-80-84V76C-38 32-8 0 34 0z" fill="#111"/>
+    <path d="M52 0h56c14 0 26 12 26 26v420c0 14-12 26-26 26H52z" fill="url(#gold)"/>
+    <rect x="82" y="110" width="48" height="178" fill="#222227"/>
+    <text x="82" y="68" text-anchor="middle" fill="#22120d" font-family="Georgia, serif" font-size="48">V</text>
+    <text x="58" y="418" text-anchor="middle" fill="#d9ad55" font-family="Georgia, serif" font-size="25">Vivi</text>
+  </g>
+</svg>

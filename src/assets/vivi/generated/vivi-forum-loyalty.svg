@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Schermata fidelizzazione clienti Forum Vinarium</title>
+  <desc id="desc">Profilo cliente e percorso degustazione per Forum Vinarium.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#efe7da"/>
+      <stop offset=".6" stop-color="#d1dde4"/>
+      <stop offset="1" stop-color="#fff8e8"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#381627"/>
+      <stop offset="1" stop-color="#151419"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <text x="78" y="112" fill="#2d2037" font-family="Inter, Arial, sans-serif" font-size="24" letter-spacing="7">CLIENTI FEDELI</text>
+  <text x="78" y="178" fill="#2d2037" font-family="Inter, Arial, sans-serif" font-size="58" font-weight="800">Esperienza che ritorna</text>
+  <rect x="82" y="248" width="470" height="500" rx="30" fill="url(#dark)"/>
+  <circle cx="176" cy="362" r="58" fill="#efe9ff"/>
+  <circle cx="176" cy="342" r="26" fill="#2d2037" opacity=".9"/>
+  <path d="M122 424c24-42 86-42 108 0" fill="#2d2037" opacity=".9"/>
+  <text x="266" y="340" fill="#fbf2df" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800">Profilo cliente</text>
+  <text x="266" y="383" fill="#cdbfc6" font-family="Inter, Arial, sans-serif" font-size="22">Preferisce bianchi minerali</text>
+  <rect x="126" y="482" width="374" height="76" rx="18" fill="#fbf2df" opacity=".9"/>
+  <text x="152" y="527" fill="#34203a" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="800">Degustazione Irpinia</text>
+  <text x="420" y="527" fill="#bd263a" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800">4/6</text>
+  <rect x="126" y="584" width="374" height="76" rx="18" fill="#fbf2df" opacity=".72"/>
+  <text x="152" y="629" fill="#34203a" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="800">Prossimo calice</text>
+  <text x="340" y="629" fill="#bd263a" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800">Greco</text>
+  <g transform="translate(650 250)">
+    <rect x="0" y="0" width="420" height="500" rx="34" fill="#2d2037"/>
+    <text x="42" y="78" fill="#fbf2df" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800">Percorso calici</text>
+    <line x1="88" y1="160" x2="88" y2="396" stroke="#fbf2df" stroke-opacity=".2" stroke-width="6" stroke-linecap="round"/>
+    <g font-family="Inter, Arial, sans-serif">
+      <circle cx="88" cy="170" r="28" fill="#e9bc50"/>
+      <text x="140" y="178" fill="#fbf2df" font-size="24" font-weight="800">Fiano servito</text>
+      <circle cx="88" cy="258" r="28" fill="#e9bc50"/>
+      <text x="140" y="266" fill="#fbf2df" font-size="24" font-weight="800">Taurasi in lista</text>
+      <circle cx="88" cy="346" r="28" fill="#fbf2df" opacity=".28"/>
+      <text x="140" y="354" fill="#cdbfc6" font-size="24" font-weight="800">Invito al ritorno</text>
+    </g>
+  </g>
+</svg>

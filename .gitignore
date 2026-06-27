@@ -9,6 +9,7 @@ lerna-debug.log*
 
 node_modules
 tmp/
+.playwright-cli/
 dist
 dist-ssr
 .output

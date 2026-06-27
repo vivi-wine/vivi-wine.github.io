@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1586" height="992" viewBox="0 0 1586 992" role="img" aria-labelledby="title desc">
+  <title id="title">Schermate Forum Vinarium per VIVI</title>
+  <desc id="desc">Tre schermate italiane dell'applicazione per cantina, scheda vino e stato del dispositivo VIVI nero e oro.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a101a"/>
+      <stop offset="0.55" stop-color="#432132"/>
+      <stop offset="1" stop-color="#161114"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0cf86"/>
+      <stop offset="0.44" stop-color="#b68137"/>
+      <stop offset="1" stop-color="#f7dd9d"/>
+    </linearGradient>
+    <linearGradient id="wine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#772636"/>
+      <stop offset="1" stop-color="#240812"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="26" stdDeviation="22" flood-color="#000" flood-opacity="0.34"/>
+    </filter>
+  </defs>
+  <rect width="1586" height="992" fill="url(#bg)"/>
+  <rect x="0" y="675" width="1586" height="317" fill="#2b1712" opacity=".55"/>
+  <path d="M0 724C210 670 320 778 502 720c219-70 318 62 526 12 228-54 331-58 558 18v242H0z" fill="#7d5b3d" opacity=".22"/>
+  <text x="74" y="90" fill="#fbf2df" font-family="Inter, Arial, sans-serif" font-size="24" letter-spacing="8">VIVI</text>
+  <text x="74" y="136" fill="#f3dfb0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="5">FORUM VINARIUM</text>
+  <text x="74" y="826" fill="#fbf2df" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="700">Cantina, servizio e dispositivo nello stesso percorso.</text>
+  <text x="74" y="872" fill="#d7c8bb" font-family="Inter, Arial, sans-serif" font-size="22">Un'interfaccia italiana pensata per ristoranti, enoteche e vendita al calice.</text>
+
+  <g filter="url(#shadow)">
+    <g transform="translate(245 136)">
+      <rect width="292" height="680" rx="42" fill="#141419"/>
+      <rect x="18" y="18" width="256" height="644" rx="30" fill="#1d1c22"/>
+      <text x="56" y="78" fill="#fbf2df" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="800">Cantina</text>
+      <text x="56" y="112" fill="#bcaab1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="2">18 ETICHETTE ATTIVE</text>
+      <rect x="42" y="148" width="208" height="74" rx="20" fill="#efe9ff"/>
+      <circle cx="80" cy="185" r="18" fill="#be263a"/>
+      <text x="112" y="180" fill="#221024" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800">Fiano 2019</text>
+      <text x="112" y="204" fill="#5f5362" font-family="Inter, Arial, sans-serif" font-size="14">5 calici disponibili</text>
+      <rect x="42" y="244" width="208" height="74" rx="20" fill="#efe9ff" opacity=".88"/>
+      <circle cx="80" cy="281" r="18" fill="#6f2031"/>
+      <text x="112" y="276" fill="#221024" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800">Taurasi 2017</text>
+      <text x="112" y="300" fill="#5f5362" font-family="Inter, Arial, sans-serif" font-size="14">3 calici disponibili</text>
+      <rect x="42" y="340" width="208" height="74" rx="20" fill="#efe9ff" opacity=".72"/>
+      <circle cx="80" cy="377" r="18" fill="#dab55f"/>
+      <text x="112" y="372" fill="#221024" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800">Greco 2020</text>
+      <text x="112" y="396" fill="#5f5362" font-family="Inter, Arial, sans-serif" font-size="14">7 calici disponibili</text>
+      <rect x="42" y="470" width="208" height="112" rx="24" fill="#312232"/>
+      <text x="66" y="516" fill="#fbf2df" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800">Rotazione</text>
+      <text x="66" y="548" fill="#c9bac0" font-family="Inter, Arial, sans-serif" font-size="14">Priorità di servizio</text>
+      <text x="66" y="575" fill="#e9bc50" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800">oggi</text>
+    </g>
+
+    <g transform="translate(644 96)">
+      <rect width="324" height="760" rx="50" fill="#101015"/>
+      <rect x="22" y="22" width="280" height="716" rx="36" fill="#19191f"/>
+      <text x="72" y="84" fill="#fbf2df" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="800">Fiano</text>
+      <text x="72" y="116" fill="#bcaab1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="2">SCHEDA VINO</text>
+      <g transform="translate(123 156)">
+        <path d="M38 0h28c-4 46-6 104-6 174v168c0 22-18 40-40 40h-12c-22 0-40-18-40-40V174c0-70-2-128-6-174z" fill="#121214"/>
+        <path d="M24 0h56v65H24z" fill="#19151b"/>
+        <path d="M-22 168h124v200c0 34-28 62-62 62S-22 402-22 368z" fill="#efe7cb"/>
+        <path d="M-22 268h124v100c0 34-28 62-62 62S-22 402-22 368z" fill="url(#wine)" opacity=".92"/>
+        <rect x="-10" y="226" width="100" height="64" rx="4" fill="#f5eacb"/>
+        <text x="40" y="266" text-anchor="middle" fill="#5c4438" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800">VIVI</text>
+      </g>
+      <rect x="44" y="508" width="104" height="84" rx="20" fill="#efe9ff"/>
+      <text x="96" y="544" text-anchor="middle" fill="#bc2639" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800">5</text>
+      <text x="96" y="570" text-anchor="middle" fill="#3b3340" font-family="Inter, Arial, sans-serif" font-size="15">calici</text>
+      <rect x="176" y="508" width="104" height="84" rx="20" fill="#efe9ff"/>
+      <text x="228" y="544" text-anchor="middle" fill="#bc2639" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800">12°C</text>
+      <text x="228" y="570" text-anchor="middle" fill="#3b3340" font-family="Inter, Arial, sans-serif" font-size="15">servizio</text>
+      <rect x="44" y="618" width="236" height="56" rx="18" fill="#c7283e"/>
+      <text x="162" y="653" text-anchor="middle" fill="#fff6e6" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800">Servi un calice</text>
+    </g>
+
+    <g transform="translate(1078 136)">
+      <rect width="292" height="680" rx="42" fill="#141419"/>
+      <rect x="18" y="18" width="256" height="644" rx="30" fill="#1d1c22"/>
+      <text x="56" y="78" fill="#fbf2df" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800">Dispositivo</text>
+      <text x="56" y="112" fill="#bcaab1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="2">MAGISTER BIBENDI</text>
+      <g transform="translate(104 156)">
+        <path d="M68 0c34 0 58 26 58 62v306c0 40-28 70-66 70H26c-38 0-66-30-66-70V62C-40 26-16 0 18 0z" fill="#0c0c0d"/>
+        <path d="M28 0h44c12 0 22 10 22 22v376c0 12-10 22-22 22H28z" fill="url(#gold)"/>
+        <path d="M52 88h40v180H52z" fill="#1d1d20"/>
+        <text x="64" y="58" text-anchor="middle" fill="#21120d" font-family="Georgia, serif" font-size="38">V</text>
+        <text x="43" y="380" text-anchor="middle" fill="#d9ad55" font-family="Georgia, serif" font-size="22">Vivi</text>
+      </g>
+      <rect x="42" y="458" width="208" height="58" rx="18" fill="#efe9ff"/>
+      <text x="64" y="494" fill="#1d1c22" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800">Connesso</text>
+      <circle cx="220" cy="487" r="8" fill="#33c56b"/>
+      <rect x="42" y="536" width="208" height="58" rx="18" fill="#efe9ff" opacity=".9"/>
+      <text x="64" y="572" fill="#1d1c22" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800">Batteria 100%</text>
+      <rect x="42" y="614" width="208" height="44" rx="16" fill="#c7283e"/>
+      <text x="146" y="642" text-anchor="middle" fill="#fff6e6" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800">Avvia servizio</text>
+    </g>
+  </g>
+</svg>

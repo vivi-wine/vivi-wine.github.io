@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Cruscotto rotazione Forum Vinarium</title>
+  <desc id="desc">Cruscotto di rotazione vino con etichette italiane e identità visiva VIVI.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf2df"/>
+      <stop offset="1" stop-color="#cfdde3"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b1a2a"/>
+      <stop offset="1" stop-color="#17151c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0cf86"/>
+      <stop offset="1" stop-color="#b68137"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <circle cx="1020" cy="120" r="210" fill="#e9bc50" opacity=".24"/>
+  <text x="72" y="96" fill="#2d2037" font-family="Inter, Arial, sans-serif" font-size="24" letter-spacing="7">FORUM VINARIUM</text>
+  <text x="72" y="158" fill="#2d2037" font-family="Inter, Arial, sans-serif" font-size="58" font-weight="800">Rotazione cantina</text>
+  <rect x="72" y="210" width="700" height="560" rx="26" fill="url(#panel)"/>
+  <rect x="112" y="262" width="278" height="146" rx="20" fill="#fbf2df" opacity=".92"/>
+  <text x="140" y="315" fill="#34203a" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800">Calici disponibili</text>
+  <text x="140" y="368" fill="#bd263a" font-family="Inter, Arial, sans-serif" font-size="54" font-weight="800">42</text>
+  <rect x="422" y="262" width="310" height="146" rx="20" fill="#fbf2df" opacity=".84"/>
+  <text x="450" y="315" fill="#34203a" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800">Bottiglie attive</text>
+  <text x="450" y="368" fill="#bd263a" font-family="Inter, Arial, sans-serif" font-size="54" font-weight="800">18</text>
+  <path d="M128 662V466h566v196" fill="none" stroke="#fbf2df" stroke-opacity=".18" stroke-width="2"/>
+  <path d="M140 626C220 604 250 534 326 548c76 14 120 78 210 38s100-102 170-112" fill="none" stroke="#e9bc50" stroke-width="10" stroke-linecap="round"/>
+  <g fill="#fbf2df" opacity=".78" font-family="Inter, Arial, sans-serif" font-size="18">
+    <text x="140" y="716">Fiano di Avellino</text>
+    <text x="374" y="716">5 calici</text>
+    <text x="520" y="716">servire entro 9 giorni</text>
+  </g>
+  <g transform="translate(840 234)">
+    <rect x="0" y="0" width="240" height="420" rx="46" fill="#101015"/>
+    <path d="M143 30c33 0 56 26 56 62v250c0 39-28 68-66 68H86c-38 0-66-29-66-68V92c0-36 23-62 56-62z" fill="#111"/>
+    <path d="M100 30h52c12 0 22 10 22 22v326c0 12-10 22-22 22h-52z" fill="url(#gold)"/>
+    <rect x="125" y="120" width="44" height="140" fill="#212126"/>
+    <text x="126" y="92" text-anchor="middle" fill="#22120d" font-family="Georgia, serif" font-size="44">V</text>
+    <text x="102" y="360" text-anchor="middle" fill="#d9ad55" font-family="Georgia, serif" font-size="22">Vivi</text>
+  </g>
+</svg>

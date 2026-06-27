@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Percorso guidato VIVI</title>
+  <desc id="desc">Composizione per il percorso guidato con dispositivo VIVI e schede di attivazione.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2d1020"/>
+      <stop offset=".58" stop-color="#482536"/>
+      <stop offset="1" stop-color="#151217"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0cf86"/>
+      <stop offset="1" stop-color="#b68137"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <circle cx="930" cy="180" r="280" fill="#e9bc50" opacity=".13"/>
+  <text x="78" y="112" fill="#fbf2df" font-family="Inter, Arial, sans-serif" font-size="24" letter-spacing="7">PERCORSO GUIDATO</text>
+  <text x="78" y="178" fill="#fbf2df" font-family="Inter, Arial, sans-serif" font-size="58" font-weight="800">Attivazione VIVI</text>
+  <g transform="translate(146 310)">
+    <rect x="0" y="0" width="410" height="310" rx="30" fill="#fbf2df" opacity=".94"/>
+    <text x="46" y="74" fill="#2d2037" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800">Scheda locale</text>
+    <text x="46" y="132" fill="#574c5c" font-family="Inter, Arial, sans-serif" font-size="24">Dimostrazione, attivazione e formazione</text>
+    <rect x="46" y="188" width="122" height="64" rx="20" fill="#2d2037"/>
+    <text x="107" y="229" text-anchor="middle" fill="#fbf2df" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800">Prova</text>
+    <rect x="188" y="188" width="122" height="64" rx="20" fill="#e9bc50"/>
+    <text x="249" y="229" text-anchor="middle" fill="#2d2037" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800">Avvio</text>
+  </g>
+  <g transform="translate(724 230)">
+    <path d="M100 0c52 0 88 38 88 92v404c0 60-42 104-98 104H38c-56 0-98-44-98-104V92C-60 38-24 0 28 0z" fill="#111"/>
+    <path d="M52 0h68c18 0 32 14 32 32v532c0 18-14 32-32 32H52z" fill="url(#gold)"/>
+    <rect x="90" y="140" width="58" height="230" fill="#222227"/>
+    <text x="86" y="86" text-anchor="middle" fill="#22120d" font-family="Georgia, serif" font-size="58">V</text>
+    <text x="56" y="520" text-anchor="middle" fill="#d9ad55" font-family="Georgia, serif" font-size="32">Vivi</text>
+  </g>
+  <text x="78" y="792" fill="#d4c7cc" font-family="Inter, Arial, sans-serif" font-size="24">Per ristoranti, locali vino ed enoteche.</text>
+</svg>

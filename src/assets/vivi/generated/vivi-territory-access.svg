@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Attivazione territoriale VIVI</title>
+  <desc id="desc">Mappa stilizzata e schede locali per rappresentare l'attivazione ordinata dei locali VIVI sul territorio.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#321627"/>
+      <stop offset=".56" stop-color="#4a2433"/>
+      <stop offset="1" stop-color="#151419"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0cf86"/>
+      <stop offset="1" stop-color="#b68137"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <text x="78" y="112" fill="#fbf2df" font-family="Inter, Arial, sans-serif" font-size="24" letter-spacing="7">TERRITORIO</text>
+  <text x="78" y="178" fill="#fbf2df" font-family="Inter, Arial, sans-serif" font-size="58" font-weight="800">Attivazione ordinata</text>
+  <g stroke="#e9bc50" stroke-opacity=".32" stroke-width="4" fill="none">
+    <path d="M168 540C320 382 460 470 610 330s306-88 420-210"/>
+    <path d="M164 674c142-120 274-98 386-190s224-72 386-28"/>
+    <path d="M244 262c98 190 220 254 370 306s232 112 324 214"/>
+  </g>
+  <g fill="url(#gold)">
+    <circle cx="206" cy="520" r="24"/>
+    <circle cx="420" cy="448" r="18"/>
+    <circle cx="620" cy="334" r="22"/>
+    <circle cx="884" cy="258" r="20"/>
+    <circle cx="1002" cy="560" r="24"/>
+  </g>
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="112" y="624" width="282" height="132" rx="24" fill="#fbf2df" opacity=".93"/>
+    <text x="146" y="676" fill="#2d2037" font-size="24" font-weight="800">Locale interessato</text>
+    <text x="146" y="714" fill="#574c5c" font-size="19">Dimostrazione, attivazione, formazione</text>
+    <rect x="726" y="596" width="318" height="150" rx="24" fill="#fbf2df" opacity=".86"/>
+    <text x="760" y="650" fill="#2d2037" font-size="24" font-weight="800">Zona da valutare</text>
+    <text x="760" y="690" fill="#574c5c" font-size="19">Ingresso coordinato con la squadra</text>
+  </g>
+</svg>

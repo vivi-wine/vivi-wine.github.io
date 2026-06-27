@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Interfaccia consigli sommelier digitale</title>
+  <desc id="desc">Schermata di abbinamento del sommelier digitale con consigli vino in italiano.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2c1020"/>
+      <stop offset="1" stop-color="#181216"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf2df"/>
+      <stop offset="1" stop-color="#d7e2e7"/>
+    </linearGradient>
+    <linearGradient id="wine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7b2435"/>
+      <stop offset="1" stop-color="#240812"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <circle cx="1010" cy="180" r="250" fill="#e9bc50" opacity=".12"/>
+  <text x="76" y="112" fill="#fbf2df" font-family="Inter, Arial, sans-serif" font-size="24" letter-spacing="7">SOMMELIER DIGITALE</text>
+  <text x="76" y="178" fill="#fbf2df" font-family="Inter, Arial, sans-serif" font-size="58" font-weight="800">Scelta guidata al tavolo</text>
+  <rect x="96" y="254" width="456" height="496" rx="34" fill="url(#card)"/>
+  <text x="144" y="334" fill="#2d2037" font-family="Inter, Arial, sans-serif" font-size="36" font-weight="800">Abbinamento</text>
+  <text x="144" y="382" fill="#574c5c" font-family="Inter, Arial, sans-serif" font-size="24">Crudo di mare</text>
+  <rect x="144" y="438" width="318" height="88" rx="22" fill="#2d2037"/>
+  <text x="178" y="474" fill="#fbf2df" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">Fiano di Avellino</text>
+  <text x="178" y="506" fill="#d1c4cd" font-family="Inter, Arial, sans-serif" font-size="18">fresco, minerale, verticale</text>
+  <rect x="144" y="560" width="318" height="88" rx="22" fill="#2d2037" opacity=".82"/>
+  <text x="178" y="596" fill="#fbf2df" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">Greco di Tufo</text>
+  <text x="178" y="628" fill="#d1c4cd" font-family="Inter, Arial, sans-serif" font-size="18">seconda proposta</text>
+  <text x="144" y="704" fill="#bd263a" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800">Scheda</text>
+  <text x="286" y="704" fill="#574c5c" font-family="Inter, Arial, sans-serif" font-size="22">abbinamento</text>
+  <g transform="translate(690 228)">
+    <rect x="0" y="0" width="318" height="560" rx="52" fill="#101015"/>
+    <rect x="24" y="24" width="270" height="512" rx="36" fill="#19191f"/>
+    <text x="70" y="88" fill="#fbf2df" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800">Suggerisci</text>
+    <g transform="translate(138 150)">
+      <path d="M22 0h56v76H22z" fill="#17131a"/>
+      <path d="M-30 72h160v232c0 44-36 80-80 80s-80-36-80-80z" fill="#f5eacb"/>
+      <path d="M-30 206h160v98c0 44-36 80-80 80s-80-36-80-80z" fill="url(#wine)"/>
+      <rect x="-8" y="164" width="116" height="70" rx="5" fill="#fff1d0"/>
+      <text x="50" y="208" text-anchor="middle" fill="#5c4438" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800">VIVI</text>
+    </g>
+    <rect x="58" y="450" width="202" height="52" rx="18" fill="#c7283e"/>
+    <text x="159" y="483" text-anchor="middle" fill="#fff6e6" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800">Mostra al cliente</text>
+  </g>
+</svg>

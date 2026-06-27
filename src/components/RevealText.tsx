@@ -20,6 +20,11 @@ export function RevealText({ text, className = "", as = "h2", stagger = 0.06, de
     if (!el) return;
     const words = el.querySelectorAll<HTMLElement>("[data-word]");
     const ctx = gsap.context(() => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.set(words, { yPercent: 0 });
+        return;
+      }
+
       gsap.fromTo(
         words,
         { yPercent: 118 },
@@ -42,13 +47,18 @@ export function RevealText({ text, className = "", as = "h2", stagger = 0.06, de
 
   const Tag = as as unknown as React.ElementType;
   return (
-    <Tag ref={ref as never} className={className}>
+    <Tag
+      ref={ref as never}
+      aria-label={text}
+      className={`${className} hyphens-auto [overflow-wrap:anywhere]`}
+    >
       {text.split(" ").map((w, i) => (
         <span
           key={i}
-          className="mr-[0.22em] inline-block overflow-hidden py-[0.08em] align-bottom last:mr-0"
+          aria-hidden="true"
+          className="mr-[0.22em] inline-block max-w-full overflow-hidden py-[0.14em] align-bottom last:mr-0"
         >
-          <span data-word className="inline-block will-change-transform">
+          <span data-word className="inline-block max-w-full will-change-transform">
             {w}
           </span>
         </span>

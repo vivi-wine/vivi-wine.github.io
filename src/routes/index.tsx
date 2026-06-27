@@ -8,13 +8,17 @@ import { RevealText } from "@/components/RevealText";
 import viviDeviceExploded from "@/assets/vivi/generated/vivi-device-exploded.png";
 import viviDevicePour from "@/assets/vivi/generated/vivi-device-pour.png";
 import viviDeviceReference from "@/assets/vivi/generated/vivi-device-reference.jpg";
-import viviForumAppEditorial from "@/assets/vivi/generated/vivi-forum-vinarium-editorial.jpeg";
-import viviForumAppScreens from "@/assets/vivi/generated/vivi-forum-app-screens.jpeg";
-import viviLaunchKit from "@/assets/vivi/generated/vivi-launch-kit.png";
+import viviForumAi from "@/assets/vivi/generated/vivi-forum-ai.svg";
+import viviForumAppUi from "@/assets/vivi/generated/vivi-forum-app-ui.svg";
+import viviForumLoyalty from "@/assets/vivi/generated/vivi-forum-loyalty.svg";
+import viviForumRotation from "@/assets/vivi/generated/vivi-forum-rotation.svg";
+import viviLaunchPilot from "@/assets/vivi/generated/vivi-launch-pilot.svg";
 import viviMissionAppCellar from "@/assets/vivi/generated/vivi-mission-app-cellar.png";
-import viviResearchLab from "@/assets/vivi/generated/vivi-research-lab.png";
-import viviService from "@/assets/vivi/generated/vivi-service.png";
-import viviTeamStory from "@/assets/vivi/generated/vivi-team-story-realrefs-v2.png";
+import viviServiceTraining from "@/assets/vivi/generated/vivi-service-training.svg";
+import viviSupportStatus from "@/assets/vivi/generated/vivi-support-status.svg";
+import viviTeamPhoto from "@/assets/vivi/generated/vivi-team-real-founders.jpeg";
+import viviTerritoryAccess from "@/assets/vivi/generated/vivi-territory-access.svg";
+import viviWasteReduction from "@/assets/vivi/generated/vivi-waste-reduction.svg";
 import viviWineMotion from "@/assets/vivi/generated/vivi-wine-motion.png";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -28,69 +32,69 @@ const benefits = [
   },
   {
     title: "Meno sprechi",
-    body: "La bottiglia puo continuare a generare valore invece di fermarsi dopo l'apertura.",
-    image: viviDeviceExploded,
+    body: "La bottiglia può continuare a generare valore invece di fermarsi dopo l'apertura.",
+    image: viviWasteReduction,
     tone: "bg-[color:var(--mist)]",
   },
   {
-    title: "Piu rotazione",
-    body: "Il vino al calice diventa una proposta piu ampia, sostenibile e facile da raccontare.",
-    image: viviForumAppEditorial,
+    title: "Più rotazione",
+    body: "Il vino al calice diventa una proposta più ampia, sostenibile e facile da raccontare.",
+    image: viviForumRotation,
     tone: "bg-[color:var(--cream-elev)]",
   },
   {
     title: "Clienti fedeli",
     body: "Forum Vinarium rende visibile l'esperienza e invita il cliente a tornare per completarla.",
-    image: viviForumAppEditorial,
+    image: viviForumLoyalty,
     tone: "bg-[color:var(--cream)]",
   },
   {
-    title: "AI sommelier",
-    body: "Scanner, abbinamenti e consigli aiutano staff e ospiti a scegliere con piu sicurezza.",
-    image: viviForumAppEditorial,
+    title: "Sommelier digitale",
+    body: "Scansione, abbinamenti e consigli aiutano squadra e ospiti a scegliere con più sicurezza.",
+    image: viviForumAi,
     tone: "bg-[color:var(--mist)]",
   },
   {
     title: "Formazione",
     body: "La prima attivazione include accompagnamento operativo per portare il sistema dentro il servizio.",
-    image: viviService,
+    image: viviServiceTraining,
     tone: "bg-[color:var(--cream-elev)]",
   },
   {
-    title: "Esclusiva",
-    body: "L'accesso early-bird punta a proteggere il vantaggio competitivo dei primi partner sul territorio.",
-    image: viviLaunchKit,
+    title: "Attivazione guidata",
+    body: "L'attivazione guidata organizza il confronto operativo con locali aderenti e realtà del territorio.",
+    image: viviLaunchPilot,
     tone: "bg-[color:var(--cream)]",
   },
   {
     title: "Supporto",
-    body: "Assistenza dedicata e tecnologia protetta accompagnano il locale dopo l'installazione.",
-    image: viviResearchLab,
+    body: "Assistenza dedicata e accompagnamento operativo seguono il locale dopo l'installazione.",
+    image: viviSupportStatus,
     tone: "bg-[color:var(--mist)]",
   },
 ];
 
 const capabilities = [
   {
-    eyebrow: "01 / Hardware",
+    eyebrow: "01 / Dispositivo",
     title: "Magister Bibendi",
-    body: "Il dispositivo si innesta sul tappo, preleva senza forare in modo invasivo e versa il vino nel calice con ago, ugello e pressione controllata.",
+    body: "Il dispositivo si innesta sul tappo, usa ago e ugello dedicati e dosa il vino con pressione controllata.",
   },
   {
-    eyebrow: "02 / App",
+    eyebrow: "02 / Applicazione",
     title: "Forum Vinarium",
-    body: "Una cantina digitale con AI: riconoscimento delle bottiglie a scaffale, scheda personalizzata del vino e aggiornamento dei calici rimanenti.",
+    body: "Una cantina digitale con funzioni intelligenti: riconoscimento delle bottiglie a scaffale, scheda personalizzata del vino e aggiornamento dei calici rimanenti.",
   },
   {
     eyebrow: "03 / Valore",
     title: "Vino vivo, sprechi bassi",
-    body: "La stessa bottiglia puo essere valorizzata nel tempo, ampliando la vendita al calice e riducendo l'ossidazione prematura.",
+    body: "La stessa bottiglia può essere valorizzata nel tempo, ampliando la vendita al calice e riducendo l'ossidazione prematura.",
   },
 ];
 
 const cinemaLines = [
   "La bottiglia resta nella tua cantina.",
-  "L'app riconosce cosa hai a scaffale.",
+  "L'applicazione riconosce cosa hai a scaffale.",
   "Il dispositivo entra nel tappo.",
   "Il calice arriva pulito, tracciato, vivo.",
 ];
@@ -108,12 +112,12 @@ const cinemaCards = [
   },
   {
     title: "Uso sul tavolo",
-    body: "La bottiglia scelta arriva sul tavolo in legno, il device entra nel tappo e versa senza interrompere il racconto.",
+    body: "La bottiglia scelta arriva sul tavolo in legno, il dispositivo entra nel tappo e versa senza interrompere il racconto.",
     symbol: "03",
   },
   {
     title: "Stato aggiornato",
-    body: "Dopo il servizio l'app torna alla scheda: giorno di apertura, calici restanti e conservazione garantita.",
+    body: "Dopo il servizio l'applicazione torna alla scheda: giorno di apertura, calici restanti e stato di conservazione aggiornato.",
     symbol: "04",
   },
 ];
@@ -122,25 +126,25 @@ const featurePanels = [
   {
     image: viviDevicePour,
     title: "Ogni calice come fosse il primo",
-    body: "Magister Bibendi lavora sulla conservazione dopo l'apertura, mantenendo il gusto autentico calice dopo calice.",
+    body: "Magister Bibendi lavora sulla conservazione dopo l'apertura, puntando a mantenere continuità calice dopo calice.",
     position: "top-[12%] md:top-[16%]",
   },
   {
     image: viviDeviceReference,
     title: "Mescita automatizzata",
-    body: "Il sistema permette di servire piu calici dalla stessa bottiglia, con controllo e ripetibilita nel tempo.",
+    body: "Il sistema permette di servire più calici dalla stessa bottiglia, con controllo e ripetibilità nel tempo.",
     position: "top-[28%] md:top-[30%]",
   },
   {
-    image: viviMissionAppCellar,
+    image: viviForumAppUi,
     title: "Forum Vinarium",
-    body: "L'app mostra vini ricondizionati, calici disponibili e consigli di degustazione per rendere l'esperienza memorabile.",
+    body: "L'applicazione mostra vini ricondizionati, calici disponibili e consigli di degustazione per rendere l'esperienza memorabile.",
     position: "top-[44%] md:top-[46%]",
   },
   {
     image: viviDeviceExploded,
-    title: "Tecnologia brevettata",
-    body: "Ricerca universitaria, R&D e brevetto internazionale danno ai partner un sistema difficile da replicare.",
+    title: "Ricerca applicata",
+    body: "Ricerca universitaria, sviluppo tecnico e prove sul campo costruiscono un sistema pensato per il servizio professionale.",
     position: "top-[58%] md:top-[60%]",
   },
 ];
@@ -149,12 +153,12 @@ const tech = [
   {
     n: "01",
     t: "Ago guidato e ricondizionamento",
-    d: "L'inserimento controllato preserva il tappo e permette alla bottiglia di essere conservata come se fosse nuova, con minor volume interno.",
+    d: "L'inserimento controllato preserva il tappo e aiuta la bottiglia aperta a restare utilizzabile più a lungo, con minor volume interno.",
   },
   {
     n: "02",
     t: "Pressione e ossigenazione",
-    d: "La mescita viene controllata per ridurre ossidazione prematura e perdita di qualita organolettica.",
+    d: "La mescita viene controllata per ridurre ossidazione prematura e perdita di qualità organolettica.",
   },
   {
     n: "03",
@@ -163,7 +167,7 @@ const tech = [
   },
   {
     n: "04",
-    t: "Cover, aghi e ugelli personalizzabili",
+    t: "Scocche, aghi e ugelli personalizzabili",
     d: "La progettazione modulare permette finiture, materiali, aghi e ugelli diversi in base al contesto di servizio e alle funzioni richieste.",
   },
 ];
@@ -172,12 +176,12 @@ const appFlow = [
   [
     "01",
     "Cantina visibile",
-    "Le bottiglie restano in orizzontale, ma diventano consultabili dall'app anche prima del servizio.",
+    "Le bottiglie restano in orizzontale, ma diventano consultabili dall'applicazione anche prima del servizio.",
   ],
   [
     "02",
     "Scelta guidata",
-    "Ogni vino puo aprire una scheda con abbinamenti, temperatura, note di servizio e disponibilita al calice.",
+    "Ogni vino può aprire una scheda con abbinamenti, temperatura, note di servizio e disponibilità al calice.",
   ],
   [
     "03",
@@ -187,85 +191,90 @@ const appFlow = [
 ];
 
 const customization = [
-  "Cover in finiture diverse per adattarsi al locale",
+  "Scocche in finiture diverse per adattarsi al locale",
   "Aghi e ugelli dedicati a funzioni differenti",
-  "Componenti ispezionabili per manutenzione e upgrade",
-  "Esperienza app collegata al ciclo reale della bottiglia",
+  "Componenti ispezionabili per manutenzione e aggiornamenti",
+  "Esperienza applicativa collegata al ciclo reale della bottiglia",
 ];
 
 const stats = [
-  { v: 7, l: "calici potenziali dalla stessa bottiglia", suffix: "+" },
-  { v: 50, l: "ROI per bottiglia al calice indicato", suffix: "%" },
-  { v: 45, l: "K euro di risparmio medio annuo sprechi indicato", suffix: "K" },
-  { v: 3, l: "ragazzi irpini dietro VIVI", suffix: "" },
+  { v: 1, l: "bottiglia seguita nel ciclo del servizio", suffix: "" },
+  { v: 3, l: "flussi collegati: dispositivo, applicazione e servizio", suffix: "" },
+  { v: 4, l: "fasi operative tracciate nell'applicazione", suffix: "" },
+  { v: 3, l: "fondatori irpini dietro VIVI", suffix: "" },
 ];
 
 const specs = [
-  ["Societa", "Vivi S.R.L. - Startup innovativa"],
+  ["Società", "Vivi S.R.L. - Impresa innovativa"],
   ["Prodotti", "Magister Bibendi / Forum Vinarium"],
-  ["Settore", "Vino, ristorazione, enoteche e hospitality"],
-  ["Tecnologia", "Brevetto depositato / tecnologia protetta"],
-  ["Compatibilita attuale", "Vino fermo; frizzante e spumanti in sviluppo"],
-  ["App", "Scanner, AI sommelier, cantina virtuale, qualita in tempo reale"],
+  ["Settore", "Vino, ristorazione, enoteche e ospitalità"],
+  ["Tecnologia", "Domanda di brevetto in corso / sviluppo tecnico"],
+  ["Compatibilità attuale", "Vino fermo; frizzante e spumanti in sviluppo"],
+  ["Applicazione", "Scansione, sommelier digitale, cantina virtuale, qualità in tempo reale"],
   ["Sede", "Atripalda (AV), Italia"],
   ["Contatto", "vivi.commerciale@gmail.com"],
 ];
 
 const awards = [
-  ["Invitalia", "3° posto nazionale"],
-  ["Start Cup Campania", "Premio speciale studenti"],
-  ["SeiUniSa", "Classificati 1° posto"],
-  ["DevelHope StartCup", "Tra i 5 vincitori della startup"],
+  ["Invitalia", "Percorso nazionale per imprese innovative"],
+  ["Start Cup Campania", "Percorso universitario per imprese innovative"],
+  ["SeiUniSa", "Percorso universitario"],
+  ["DevelHope StartCup", "Programma per imprese innovative"],
 ];
 
 const teamSupport = [
   [
-    "Team",
-    "Tre giovani irpini uniscono vino, ristorazione, design di prodotto e sviluppo software.",
+    "Squadra",
+    "Tre giovani irpini uniscono vino, ristorazione, progettazione di prodotto e sviluppo applicativo.",
   ],
   [
-    "Universita",
-    "Il progetto nasce da ricerca applicata, test e competenze tecniche maturate nel percorso universitario.",
+    "Università",
+    "Il progetto nasce da ricerca applicata, prove e competenze tecniche maturate nel percorso universitario.",
   ],
   [
-    "Partner",
-    "Premi, mentorship e programmi startup hanno validato il problema e accelerato lo sviluppo.",
+    "Percorsi",
+    "Tutoraggio e programmi per imprese innovative hanno accompagnato il percorso e accelerato lo sviluppo.",
   ],
 ];
 
 const offerCards = [
   {
-    title: "Posti limitati",
-    body: "Primo lotto in produzione limitata, con precedenza per chi entra ora in lista.",
-    image: viviLaunchKit,
+    title: "Percorso guidato",
+    body: "Un percorso di attivazione pensato per i locali interessati.",
+    image: viviLaunchPilot,
+    imageClass: "object-contain bg-[color:var(--ink)]",
     span: "md:col-span-5 md:row-span-2",
     min: "min-h-[420px] md:min-h-[620px]",
   },
   {
-    title: "Early bird",
-    body: "Prezzo riservato e accesso prioritario ai primi tester.",
+    title: "Contatto diretto",
+    body: "Aggiornamenti dedicati e confronto operativo per valutare l'attivazione.",
     image: viviDevicePour,
+    imageClass: "object-cover",
     span: "md:col-span-3",
     min: "min-h-[250px]",
   },
   {
     title: "Formazione gratis",
-    body: "Sessione operativa per portare il sistema dentro il lavoro dello staff.",
-    image: viviService,
+    body: "Sessione operativa per portare il sistema dentro il lavoro della squadra.",
+    image: viviServiceTraining,
+    imageClass: "object-contain bg-[color:var(--cream-elev)]",
     span: "md:col-span-4",
     min: "min-h-[250px]",
   },
   {
     title: "Supporto e assistenza",
     body: "Accompagnamento tecnico dedicato dopo l'attivazione.",
-    image: viviResearchLab,
+    image: viviSupportStatus,
+    imageClass: "object-contain bg-[color:var(--cream-elev)]",
     span: "md:col-span-3",
     min: "min-h-[250px]",
   },
   {
-    title: "Esclusiva territoriale",
-    body: "Un vantaggio competitivo concreto per chi introduce VIVI nella propria zona.",
-    image: viviLaunchKit,
+    title: "Area da valutare",
+    body: "Un ingresso coordinato per chi valuta VIVI nella propria zona.",
+    image: viviTerritoryAccess,
+    imageClass: "object-contain bg-[color:var(--ink)]",
     span: "md:col-span-4",
     min: "min-h-[250px]",
   },
@@ -288,7 +297,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Magister Bibendi e Forum Vinarium: hardware, app e AI per la nuova esperienza del vino al calice.",
+          "Magister Bibendi e Forum Vinarium: dispositivo, applicazione e sommelier digitale per la nuova esperienza del vino al calice.",
       },
     ],
   }),
@@ -310,7 +319,7 @@ function TechnologySection() {
             className="text-display"
           />
           <p className="max-w-xl text-[15px] leading-[1.6] text-[color:var(--cream)]/70">
-            La tecnologia non e solo conservazione: e un sistema modulare che puo cambiare cover,
+            La tecnologia non è solo conservazione: è un sistema modulare che può cambiare scocche,
             materiali, aghi e ugelli per adattarsi al tipo di servizio e al posizionamento del
             locale.
           </p>
@@ -319,7 +328,7 @@ function TechnologySection() {
           <div className="overflow-hidden rounded-sm border border-[color:var(--cream)]/14 bg-[color:var(--cream)]/8">
             <img
               src={viviDeviceExploded}
-              alt="Vista esplosa del dispositivo VIVI con cover, aghi e ugelli"
+              alt="Vista esplosa del dispositivo VIVI con scocche, aghi e ugelli"
               loading="lazy"
               className="aspect-[16/10] size-full object-cover"
             />
@@ -402,7 +411,8 @@ function Index() {
         const target = document.getElementById(decodeURIComponent(id));
         if (!target) return;
 
-        const top = target.getBoundingClientRect().top + window.scrollY;
+        const headerOffset = window.innerWidth >= 768 ? 72 : 64;
+        const top = target.getBoundingClientRect().top + window.scrollY - headerOffset;
         window.scrollTo({ top, behavior: "auto" });
         ScrollTrigger.update();
       };
@@ -424,6 +434,16 @@ function Index() {
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduceMotion) {
         gsap.set("[data-loader]", { autoAlpha: 0, pointerEvents: "none" });
+        gsap.set("[data-site-header]", { yPercent: 0 });
+        gsap.set("[data-hero-line]", { yPercent: 0 });
+        gsap.set("[data-hero-meta]", { y: 0, opacity: 1 });
+        gsap.set("[data-cinema-line]", { yPercent: 0, autoAlpha: 1 });
+        gsap.set("[data-cinema-card]", { y: 0, autoAlpha: 1, filter: "blur(0px)" });
+        gsap.set("[data-feature-image]", { autoAlpha: 1, scale: 1 });
+        gsap.set("[data-feature-panel]", { y: 0, autoAlpha: 1, filter: "blur(0px)" });
+        gsap.utils.toArray<HTMLElement>("[data-countup]").forEach((el) => {
+          el.textContent = el.dataset.countup ?? el.textContent;
+        });
         return;
       }
 
@@ -741,11 +761,11 @@ function Index() {
 
       <a
         href="#lista"
-        className="fixed bottom-4 right-4 z-40 hidden items-center gap-3 rounded-full border border-[color:var(--cream)]/50 bg-[color:var(--ink)] px-4 py-3 text-[color:var(--cream)] shadow-[0_18px_50px_rgba(34,14,22,0.28)] backdrop-blur-xl transition-transform duration-500 hover:-translate-y-1 md:flex"
+        className="fixed bottom-4 right-4 z-40 hidden items-center gap-3 rounded-full border border-[color:var(--cream)]/50 bg-[color:var(--ink)] px-4 py-3 text-[color:var(--cream)] shadow-[0_18px_50px_rgba(34,14,22,0.28)] backdrop-blur-xl transition-transform duration-500 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:flex"
         aria-label="Apri la lista d'attesa VIVI"
       >
         <span className="relative grid size-9 place-items-center rounded-full bg-[color:var(--honey)] text-[color:var(--ink)]">
-          <span className="absolute size-full animate-ping rounded-full bg-[color:var(--honey)]/30" />
+          <span className="absolute size-full animate-ping rounded-full bg-[color:var(--honey)]/30 motion-reduce:animate-none" />
           <span className="relative font-mono text-[11px]">V</span>
         </span>
         <span className="font-mono text-[10px] uppercase leading-tight tracking-[0.14em]">
@@ -758,7 +778,7 @@ function Index() {
       <main id="top" className="relative">
         <section
           ref={heroRef}
-          className="relative min-h-screen overflow-hidden bg-[color:var(--menu-brown)] px-4 pt-20 text-[color:var(--cream)] md:px-5"
+          className="relative min-h-[100svh] overflow-hidden bg-[color:var(--menu-brown)] px-4 pt-20 text-[color:var(--cream)] md:px-5"
         >
           <img
             src={viviDevicePour}
@@ -772,14 +792,14 @@ function Index() {
             className="absolute inset-x-0 bottom-0 h-[45vh] bg-[linear-gradient(180deg,transparent,rgba(242,234,218,0.98))] opacity-72"
           />
 
-          <div className="relative z-10 flex min-h-[calc(100vh-5rem)] flex-col justify-between border-b border-[color:var(--cream)]/18 pb-10 md:pb-11 lg:pb-12">
+          <div className="relative z-10 flex min-h-[calc(100svh-5rem)] flex-col justify-between border-b border-[color:var(--cream)]/18 pb-10 md:pb-11 lg:pb-12">
             <div ref={heroContentRef} className="pt-2">
               <h1
                 data-hero-title
                 className="select-none text-[clamp(48px,11vw,178px)] font-semibold leading-[0.94] text-[color:var(--cream)] md:text-[clamp(60px,10.6vw,164px)] md:leading-[0.92] xl:text-[clamp(78px,11.8vw,188px)] xl:leading-[0.9]"
               >
                 {["Ogni calice", "come fosse", "il primo"].map((line, index, lines) => (
-                  <span key={line} className="block overflow-hidden py-[0.08em]">
+                  <span key={line} className="block overflow-hidden py-[0.14em]">
                     <span data-hero-line className="block will-change-transform">
                       {line}
                       {index < lines.length - 1 ? " " : ""}
@@ -812,7 +832,7 @@ function Index() {
                 data-hero-meta
                 className="hidden font-mono text-[11px] font-medium uppercase text-[color:var(--ink)]/78 md:block"
               >
-                Scroll down
+                Scorri
               </div>
               <div
                 data-hero-meta
@@ -820,7 +840,7 @@ function Index() {
               >
                 <span>• Magister Bibendi</span>
                 <span>• Forum Vinarium</span>
-                <span>• Made in Italy</span>
+                <span>• Progettato in Italia</span>
               </div>
             </div>
           </div>
@@ -829,9 +849,12 @@ function Index() {
         <section
           id="missione"
           ref={cinemaRef}
-          className="relative h-screen overflow-hidden bg-[color:var(--ink)] text-[color:var(--cream)]"
+          className="relative h-[100svh] overflow-hidden bg-[color:var(--ink)] text-[color:var(--cream)] motion-reduce:h-auto motion-reduce:overflow-visible motion-reduce:py-28"
         >
-          <div data-cinema-bg className="absolute inset-0 will-change-transform">
+          <div
+            data-cinema-bg
+            className="absolute inset-0 will-change-transform motion-reduce:hidden"
+          >
             <img
               src={viviMissionAppCellar}
               alt=""
@@ -841,13 +864,16 @@ function Index() {
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(204,29,65,0.3),transparent_34%),linear-gradient(180deg,rgba(32,10,19,0.24),rgba(32,10,19,0.75))]" />
           </div>
 
-          <div className="absolute left-4 top-24 z-10 font-mono text-[10px] uppercase text-[color:var(--cream)]/70 md:left-5">
+          <div className="absolute left-4 top-24 z-10 font-mono text-[10px] uppercase text-[color:var(--cream)]/70 motion-reduce:relative motion-reduce:left-auto motion-reduce:top-auto motion-reduce:mx-auto motion-reduce:max-w-[1440px] motion-reduce:px-6 md:left-5">
             - 01 / La missione
           </div>
 
-          <div className="absolute inset-0 z-10 grid place-items-center px-5 text-center">
+          <div className="absolute inset-0 z-10 grid place-items-center px-5 text-center motion-reduce:relative motion-reduce:inset-auto motion-reduce:mx-auto motion-reduce:mt-10 motion-reduce:max-w-[1100px] motion-reduce:place-items-start motion-reduce:gap-5 motion-reduce:px-6 motion-reduce:text-left">
             {cinemaLines.map((line) => (
-              <div key={line} className="absolute max-w-[950px] overflow-hidden px-4">
+              <div
+                key={line}
+                className="absolute max-w-[950px] overflow-hidden px-4 motion-reduce:relative motion-reduce:max-w-none motion-reduce:px-0"
+              >
                 <h2
                   data-cinema-line
                   className="text-[clamp(34px,6vw,78px)] font-semibold leading-[0.98]"
@@ -862,7 +888,7 @@ function Index() {
             <article
               key={card.title}
               data-cinema-card
-              className={`absolute z-10 w-[min(82vw,320px)] rounded-md border border-[color:var(--cream)]/14 bg-[color:var(--cream)]/10 p-6 shadow-2xl backdrop-blur-xl ${
+              className={`absolute z-10 w-[min(82vw,320px)] rounded-md border border-[color:var(--cream)]/14 bg-[color:var(--cream)]/10 p-6 shadow-2xl backdrop-blur-xl motion-reduce:relative motion-reduce:!bottom-auto motion-reduce:!left-auto motion-reduce:!right-auto motion-reduce:!top-auto motion-reduce:mx-auto motion-reduce:mt-4 motion-reduce:w-[min(88vw,420px)] ${
                 index === 0
                   ? "right-4 top-[18%] md:right-10"
                   : index === 1
@@ -888,7 +914,7 @@ function Index() {
             <div className="col-span-12 md:col-span-5">
               <div className="eyebrow">- 02 / Vantaggio digitale</div>
               <RevealText
-                text="L'app rende visibile cio che prima restava nascosto in cantina."
+                text="L'applicazione rende visibile ciò che prima restava nascosto in cantina."
                 as="h2"
                 className="text-display mt-8"
               />
@@ -900,8 +926,8 @@ function Index() {
             </div>
             <div className="relative col-span-12 overflow-hidden rounded-sm md:col-span-7">
               <img
-                src={viviForumAppScreens}
-                alt="App VIVI con cantina digitale e dispositivo sul tavolo"
+                src={viviForumAppUi}
+                alt="Applicazione Forum Vinarium con cantina digitale, scheda vino e stato dispositivo"
                 loading="lazy"
                 className="aspect-[16/10] size-full bg-[#303030] object-contain"
               />
@@ -927,13 +953,13 @@ function Index() {
         <section
           id="prodotti"
           ref={featurePinRef}
-          className="relative h-screen overflow-hidden bg-[color:var(--menu-brown)] text-[color:var(--cream)]"
+          className="relative h-[100svh] overflow-hidden bg-[color:var(--menu-brown)] text-[color:var(--cream)] motion-reduce:h-auto motion-reduce:overflow-visible motion-reduce:py-28"
         >
           <div className="absolute left-4 top-24 z-20 font-mono text-[10px] uppercase text-[color:var(--cream)]/65 md:left-5">
             - 03 / Prodotti
           </div>
 
-          <div className="absolute inset-y-0 left-0 w-[62vw] overflow-hidden">
+          <div className="absolute inset-y-0 left-0 w-[62vw] overflow-hidden motion-reduce:relative motion-reduce:inset-auto motion-reduce:left-auto motion-reduce:mx-auto motion-reduce:mt-16 motion-reduce:grid motion-reduce:w-full motion-reduce:max-w-[1440px] motion-reduce:grid-cols-1 motion-reduce:gap-4 motion-reduce:overflow-visible motion-reduce:px-6 motion-reduce:md:grid-cols-2 motion-reduce:md:px-10">
             {featurePanels.map((panel, index) => (
               <img
                 key={panel.title}
@@ -941,19 +967,19 @@ function Index() {
                 src={panel.image}
                 alt=""
                 aria-hidden={index !== 0}
-                className={`absolute inset-0 size-full object-cover will-change-transform ${
+                className={`absolute inset-0 size-full object-cover will-change-transform motion-reduce:relative motion-reduce:inset-auto motion-reduce:aspect-[16/10] motion-reduce:h-auto motion-reduce:rounded-sm motion-reduce:border motion-reduce:border-[color:var(--cream)]/12 ${
                   index === 0 ? "object-[45%_50%]" : "object-center"
                 }`}
               />
             ))}
           </div>
 
-          <div className="absolute inset-y-0 right-4 z-20 w-[min(82vw,380px)] md:right-10">
+          <div className="absolute inset-y-0 right-4 z-20 w-[min(82vw,380px)] motion-reduce:relative motion-reduce:inset-auto motion-reduce:right-auto motion-reduce:mx-auto motion-reduce:mt-6 motion-reduce:grid motion-reduce:w-full motion-reduce:max-w-[1440px] motion-reduce:grid-cols-1 motion-reduce:gap-4 motion-reduce:px-6 motion-reduce:md:grid-cols-2 motion-reduce:md:px-10 md:right-10">
             {featurePanels.map((panel, index) => (
               <article
                 key={panel.title}
                 data-feature-panel
-                className={`absolute right-0 w-full rounded-md border border-[color:var(--cream)]/16 bg-[color:var(--menu-brown)]/72 p-7 shadow-2xl backdrop-blur-2xl ${panel.position}`}
+                className={`absolute right-0 w-full rounded-md border border-[color:var(--cream)]/16 bg-[color:var(--menu-brown)]/72 p-7 shadow-2xl backdrop-blur-2xl motion-reduce:relative motion-reduce:!bottom-auto motion-reduce:!right-auto motion-reduce:!top-auto ${panel.position}`}
               >
                 <div className="mb-14 grid size-12 place-items-center rounded-full border border-[color:var(--cream)]/35 font-mono text-[11px]">
                   {String(index + 1).padStart(2, "0")}
@@ -995,9 +1021,9 @@ function Index() {
         <section
           id="benefici"
           ref={horizRef}
-          className="relative min-h-screen bg-[color:var(--cream-elev)]"
+          className="relative min-h-screen bg-[color:var(--cream-elev)] motion-reduce:min-h-0"
         >
-          <div className="sticky top-0 h-screen overflow-hidden">
+          <div className="sticky top-0 h-[100svh] overflow-hidden motion-reduce:static motion-reduce:h-auto motion-reduce:overflow-visible motion-reduce:py-28">
             <div className="absolute inset-0 opacity-[0.09]">
               <img
                 src={viviWineMotion}
@@ -1006,7 +1032,7 @@ function Index() {
                 className="size-full object-cover"
               />
             </div>
-            <div className="absolute left-6 top-10 z-20 md:left-10">
+            <div className="absolute left-6 top-10 z-20 motion-reduce:relative motion-reduce:left-auto motion-reduce:top-auto motion-reduce:mx-auto motion-reduce:max-w-[1440px] motion-reduce:px-6 motion-reduce:md:px-10 md:left-10">
               <div className="eyebrow">- 05 / Benefici</div>
               <h2 className="mt-8 max-w-[9ch] text-[clamp(44px,8vw,128px)] font-light leading-[0.9]">
                 Valore in movimento.
@@ -1016,7 +1042,7 @@ function Index() {
               </p>
             </div>
 
-            <div className="absolute bottom-9 left-6 right-6 z-20 h-px bg-[color:var(--ink)]/14 md:left-10 md:right-10">
+            <div className="absolute bottom-9 left-6 right-6 z-20 h-px bg-[color:var(--ink)]/14 motion-reduce:hidden md:left-10 md:right-10">
               <div
                 data-benefit-progress
                 className="h-full origin-left scale-x-0 bg-[color:var(--ink)]"
@@ -1025,13 +1051,13 @@ function Index() {
 
             <div
               ref={trackRef}
-              className="absolute left-0 top-0 flex h-full items-center gap-5 pl-[8vw] pr-[14vw] will-change-transform md:gap-8 md:pl-[min(40vw,560px)]"
+              className="absolute left-0 top-0 flex h-full items-center gap-5 pl-[8vw] pr-[14vw] will-change-transform motion-reduce:relative motion-reduce:left-auto motion-reduce:top-auto motion-reduce:mx-auto motion-reduce:mt-10 motion-reduce:grid motion-reduce:h-auto motion-reduce:max-w-[1440px] motion-reduce:grid-cols-1 motion-reduce:items-stretch motion-reduce:px-6 motion-reduce:pb-4 motion-reduce:md:grid-cols-2 motion-reduce:md:px-10 motion-reduce:lg:grid-cols-4 md:gap-8 md:pl-[min(40vw,560px)]"
             >
               {benefits.map((b, i) => (
                 <article
                   key={b.title}
                   data-benefit-panel
-                  className={`grid h-[66vh] w-[82vw] shrink-0 grid-rows-[1fr_auto] overflow-hidden rounded-sm border border-[color:var(--ink)]/12 shadow-[0_28px_90px_rgba(52,24,34,0.16)] md:w-[clamp(390px,36vw,580px)] ${b.tone}`}
+                  className={`grid h-[66vh] w-[82vw] shrink-0 grid-rows-[1fr_auto] overflow-hidden rounded-sm border border-[color:var(--ink)]/12 shadow-[0_28px_90px_rgba(52,24,34,0.16)] motion-reduce:h-auto motion-reduce:w-auto md:w-[clamp(390px,36vw,580px)] ${b.tone}`}
                 >
                   <div className="relative overflow-hidden">
                     <img
@@ -1067,30 +1093,30 @@ function Index() {
 
         <section id="storia" className="relative px-6 py-32 md:px-10 md:py-48">
           <div className="mx-auto grid max-w-[1440px] grid-cols-12 items-center gap-8">
-            <div className="relative col-span-12 aspect-[3/4] overflow-hidden rounded-sm md:col-span-6">
-              <div data-parallax="soft" className="absolute inset-x-0 -bottom-10 top-0">
+            <div className="relative col-span-12 aspect-[4/3] overflow-hidden rounded-sm md:col-span-6">
+              <div className="absolute inset-0">
                 <img
-                  src={viviTeamStory}
-                  alt="Team VIVI in laboratorio con prototipi, vino e dispositivo Magister Bibendi"
+                  src={viviTeamPhoto}
+                  alt="I tre fondatori di VIVI"
                   loading="lazy"
-                  className="size-full object-cover object-top"
+                  className="size-full object-cover object-center"
                 />
               </div>
             </div>
             <div className="col-span-12 space-y-8 md:col-span-5 md:col-start-8">
               <div className="eyebrow">- 06 / Chi siamo</div>
               <RevealText
-                text="Innovazione italiana nata tra universita, vino e ristorazione."
+                text="Innovazione italiana nata tra università, vino e ristorazione."
                 as="h2"
                 className="text-display"
               />
               <p className="text-[15px] leading-[1.6] text-[color:var(--ink)]/80">
-                VIVI rivoluziona il settore del vino e della ristorazione attraverso tecnologie
-                all'avanguardia nate da studi universitari e dalla passione di tre ragazzi irpini.
+                VIVI sviluppa soluzioni per il vino e la ristorazione attraverso tecnologie nate da
+                studi universitari e dalla passione di tre fondatori irpini.
               </p>
               <p className="text-[15px] leading-[1.6] text-[color:var(--ink)]/80">
-                La missione e ridurre gli sprechi, aumentare la percezione del valore del prodotto
-                vinicolo e rendere l'esperienza enologica piu accessibile, sostenibile e memorabile.
+                La missione è ridurre gli sprechi, aumentare la percezione del valore del prodotto
+                vinicolo e rendere l'esperienza enologica più accessibile, sostenibile e memorabile.
               </p>
               <div className="grid gap-3">
                 {teamSupport.map(([title, body]) => (
@@ -1139,7 +1165,7 @@ function Index() {
                   "VIVI",
                   "MAGISTER BIBENDI",
                   "FORUM VINARIUM",
-                  "MADE IN ITALY",
+                  "PROGETTATO IN ITALIA",
                   "VINO",
                   "RISTORAZIONE",
                 ].map((w, i) => (
@@ -1160,7 +1186,7 @@ function Index() {
           <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-8">
             <div className="col-span-12 md:col-span-5">
               <div className="eyebrow text-[color:var(--cream)]/60">- 08 / Riconoscimenti</div>
-              <h2 className="text-display mt-8 max-w-[9ch]">Gia scelti dall'innovazione.</h2>
+              <h2 className="text-display mt-8 max-w-[9ch]">Nel percorso dell'innovazione.</h2>
             </div>
             <div className="col-span-12 grid gap-4 md:col-span-7 md:grid-cols-2">
               {awards.map(([name, body], index) => (
@@ -1186,12 +1212,12 @@ function Index() {
         <section id="lista" className="relative px-6 py-32 md:px-10 md:py-48">
           <div className="mx-auto max-w-[1440px]">
             <div className="mb-16 max-w-5xl">
-              <div className="eyebrow mb-8">- 09 / Lista esclusiva</div>
-              <RevealText text="La prima produzione e limitata." as="h2" className="text-display" />
+              <div className="eyebrow mb-8">- 09 / Lista d'attesa</div>
+              <RevealText text="Parliamo del tuo locale." as="h2" className="text-display" />
               <p className="mt-7 max-w-3xl text-[16px] leading-[1.65] text-[color:var(--ink)]/76">
-                Chi entra ora nella lista d'attesa ottiene prezzo early-bird, formazione gratuita,
-                supporto tecnico prioritario e la possibilita di introdurre per primo questa
-                esperienza nella propria zona.
+                La lista d'attesa raccoglie i locali interessati a ricevere aggiornamenti dedicati,
+                formazione gratuita, supporto tecnico nelle fasi iniziali e una valutazione
+                dell'introduzione di questa esperienza nella propria zona.
               </p>
             </div>
 
@@ -1207,7 +1233,7 @@ function Index() {
                     alt=""
                     aria-hidden="true"
                     loading="lazy"
-                    className="absolute inset-0 size-full object-cover"
+                    className={`absolute inset-0 size-full ${card.imageClass}`}
                   />
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(35,9,17,0.16),rgba(35,9,17,0.74))]" />
                   <div className="relative z-10 flex h-full flex-col justify-end">
@@ -1233,9 +1259,12 @@ function Index() {
                 </h3>
                 <dl className="mt-8 divide-y divide-[color:var(--border)]">
                   {[
-                    ["Tipo locale", "ristorante, wine bar, enoteca o hospitality"],
+                    ["Tipo locale", "ristorante, enoteca, locale vino o ospitalità"],
                     ["Carta vini", "etichette aperte, rotazione e vendita al calice"],
-                    ["Obiettivo", "riduzione sprechi, premium by-the-glass, demo o partnership"],
+                    [
+                      "Obiettivo",
+                      "riduzione sprechi, calici di fascia alta, dimostrazione o collaborazione",
+                    ],
                   ].map(([k, v]) => (
                     <div key={k} className="grid grid-cols-12 gap-4 py-4">
                       <dt className="col-span-5 font-mono text-[10px] uppercase tracking-[0.16em] text-[color:var(--stone)]">
@@ -1254,10 +1283,10 @@ function Index() {
               >
                 <div>
                   <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[color:var(--cream)]/54">
-                    Accesso prioritario
+                    Risposta dedicata
                   </div>
                   <p className="mt-8 text-[24px] font-semibold leading-tight">
-                    Entra in lista e ricevi una risposta con priorita sul primo lotto.
+                    Entra in lista e ricevi una risposta dedicata dalla squadra VIVI.
                   </p>
                 </div>
                 <a
@@ -1281,14 +1310,14 @@ function Index() {
                 className="text-hero mx-auto max-w-[14ch]"
               />
               <p className="mx-auto mt-8 max-w-xl text-[15px] leading-[1.55] text-[color:var(--ink)]/80">
-                Scrivici per entrare nella lista, richiedere una demo o valutare Magister Bibendi e
-                Forum Vinarium per il tuo ristorante, wine bar o enoteca.
+                Scrivici per entrare nella lista, richiedere una dimostrazione o valutare Magister
+                Bibendi e Forum Vinarium per il tuo ristorante, locale vino o enoteca.
               </p>
               <a
                 href="mailto:vivi.commerciale@gmail.com?subject=Richiesta%20informazioni%20VIVI"
-                className="group relative mt-12 inline-flex items-center gap-3 overflow-hidden rounded-full bg-[color:var(--ink)] px-8 py-5 font-mono text-[12px] uppercase tracking-[0.18em] text-[color:var(--cream)]"
+                className="group relative mt-12 inline-flex max-w-full items-center gap-3 overflow-hidden rounded-full bg-[color:var(--ink)] px-5 py-5 font-mono text-[11px] uppercase tracking-[0.12em] text-[color:var(--cream)] sm:px-8 sm:text-[12px] sm:tracking-[0.18em]"
               >
-                <span className="relative z-10">vivi.commerciale@gmail.com</span>
+                <span className="relative z-10 break-all">vivi.commerciale@gmail.com</span>
                 <span className="relative z-10 transition-transform group-hover:translate-x-1">
                   -&gt;
                 </span>
@@ -1304,14 +1333,14 @@ function Index() {
               <div className="eyebrow text-[color:var(--cream)]/60">VIVI S.R.L.</div>
               <h3 className="text-h2 max-w-[15ch]">Innovazione italiana per il vino al calice.</h3>
               <p className="max-w-sm text-[14px] leading-[1.6] text-[color:var(--cream)]/68">
-                Startup innovativa made in Italy. Brevetto depositato, tecnologia protetta, Magister
+                Impresa innovativa progettata in Italia. Domanda di brevetto in corso, Magister
                 Bibendi e Forum Vinarium.
               </p>
             </div>
             {[
-              { h: "Prodotti", l: ["Magister Bibendi", "Forum Vinarium", "AI Sommelier"] },
+              { h: "Prodotti", l: ["Magister Bibendi", "Forum Vinarium", "Sommelier digitale"] },
               { h: "Azienda", l: ["Chi siamo", "Riconoscimenti", "Atripalda (AV)"] },
-              { h: "Legal", l: ["Privacy Policy", "Cookie Policy"] },
+              { h: "Legale", l: ["Informativa privacy", "Informativa cookie"] },
             ].map((col) => (
               <div key={col.h} className="col-span-6 space-y-4 md:col-span-2 md:col-start-auto">
                 <div className="eyebrow text-[color:var(--cream)]/60">{col.h}</div>
@@ -1320,9 +1349,9 @@ function Index() {
                     <li key={i}>
                       <a
                         href={
-                          i === "Privacy Policy"
+                          i === "Informativa privacy"
                             ? "https://www.iubenda.com/privacy-policy/77309331"
-                            : i === "Cookie Policy"
+                            : i === "Informativa cookie"
                               ? "https://www.iubenda.com/privacy-policy/77309331/cookie-policy"
                               : "#top"
                         }
@@ -1339,7 +1368,7 @@ function Index() {
 
           <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-4 border-t border-[color:var(--cream)]/15 py-6 font-mono text-[11px] uppercase tracking-[0.16em] text-[color:var(--cream)]/60 md:flex-row">
             <span>© {new Date().getFullYear()} VIVI - Tutti i diritti riservati</span>
-            <span>Brevetto depositato • Tecnologia protetta • Made in Italy</span>
+            <span>Domanda di brevetto in corso • Progettato in Italia</span>
           </div>
 
           <div className="relative -mb-[4vw] w-full overflow-hidden select-none">
