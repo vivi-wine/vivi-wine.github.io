@@ -6,7 +6,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { Nav } from "@/components/Nav";
 import { RevealText } from "@/components/RevealText";
 import viviDeviceExploded from "@/assets/vivi/generated/vivi-device-exploded.png";
-import viviDevicePour from "@/assets/vivi/generated/vivi-device-pour-needle-height.webp";
+import viviDevicePour from "@/assets/vivi/generated/vivi-device-pour-behind-bottle.webp";
 import viviDeviceReference from "@/assets/vivi/generated/vivi-device-reference.jpg";
 import viviForumAi from "@/assets/vivi/generated/vivi-forum-ai-styled.webp";
 import viviForumAppUi from "@/assets/vivi/generated/vivi-forum-app-ui-styled-v2.webp";
