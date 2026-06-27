@@ -19,11 +19,11 @@ export function Nav() {
   }, [open]);
 
   const links = [
-    { label: "Atmos", href: "#atmos" },
-    { label: "Air & Light", href: "#technology" },
-    { label: "Benefits", href: "#benefits" },
-    { label: "Story", href: "#story" },
-    { label: "Pre-order", href: "#preorder" },
+    { label: "Prodotti", href: "#prodotti" },
+    { label: "Benefici", href: "#benefici" },
+    { label: "Tecnologia", href: "#tecnologia" },
+    { label: "Storia", href: "#storia" },
+    { label: "Contatti", href: "#contatti" },
   ];
 
   return (
@@ -44,7 +44,7 @@ export function Nav() {
             onClick={() => setOpen(false)}
             className="wordmark text-[13px] md:text-[15px]"
           >
-            AYOCIN
+            VIVI
           </a>
 
           <div className="hidden lg:flex items-center gap-8 font-mono text-[10px] uppercase tracking-[0.16em]">
@@ -105,20 +105,20 @@ export function Nav() {
 
           <div className="grid gap-8 border-t border-[color:var(--cream)]/15 pt-8 md:grid-cols-[auto_1fr_auto] md:items-end">
             <a
-              href="#preorder"
+              href="#lista"
               onClick={() => setOpen(false)}
               className="group inline-flex w-fit items-center gap-4 rounded-full border border-[color:var(--cream)]/60 bg-[color:var(--cream)] px-5 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[color:var(--menu-brown)]"
             >
-              Pre-order now
+              Entra in lista
               <span className="grid size-9 place-items-center rounded-full bg-[color:var(--menu-brown)] text-[color:var(--cream)] transition-transform duration-500 group-hover:translate-x-1">
-                →
+                -&gt;
               </span>
             </a>
             <p className="max-w-sm font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-[color:var(--cream)]/45">
-              © 2025. AYOCIN. All rights reserved
+              © 2026. VIVI S.R.L. Tutti i diritti riservati
             </p>
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[color:var(--cream)]/45">
-              Amsterdam / Europe
+              Atripalda / Italia
             </p>
           </div>
         </nav>

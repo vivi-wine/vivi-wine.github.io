@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..700&family=JetBrains+Mono:wght@400;500&family=Young+Serif&display=swap");
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
 @source "../src";
@@ -36,27 +36,29 @@
   --color-clay: var(--clay);
   --color-stone: var(--stone);
   --color-sage: var(--sage);
+  --color-mist: var(--mist);
   --color-honey: var(--honey);
   --color-moss: var(--moss);
 
   --font-display: "Inter Tight", "Neue Haas Grotesk", system-ui, sans-serif;
+  --font-serif: "Young Serif", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 :root {
   --radius: 0.5rem;
 
-  /* AYOCIN palette */
-  --cream: oklch(0.961 0.024 80);
-  --cream-elev: oklch(0.93 0.028 75);
-  --ink: oklch(0.31 0.035 50);
-  --clay: oklch(0.48 0.04 55);
-  --stone: oklch(0.46 0.015 60);
-  --sage: oklch(0.74 0.028 90);
-  --honey: oklch(0.74 0.13 75);
-  --moss: oklch(0.52 0.06 130);
-  --menu-brown: oklch(0.22 0.028 42);
-  --warm-shadow: oklch(0.31 0.035 52);
+  --cream: oklch(0.962 0.026 82);
+  --cream-elev: oklch(0.918 0.034 78);
+  --ink: oklch(0.24 0.055 350);
+  --clay: oklch(0.5 0.06 18);
+  --stone: oklch(0.46 0.02 35);
+  --sage: oklch(0.72 0.075 144);
+  --mist: oklch(0.84 0.052 170);
+  --honey: oklch(0.76 0.14 78);
+  --moss: oklch(0.48 0.08 150);
+  --menu-brown: oklch(0.19 0.062 348);
+  --warm-shadow: oklch(0.28 0.067 356);
 
   --background: var(--cream);
   --foreground: var(--ink);
@@ -108,19 +110,19 @@
   .text-hero {
     font-size: clamp(56px, 11vw, 200px);
     line-height: 0.92;
-    letter-spacing: -0.045em;
+    letter-spacing: 0;
     font-weight: 450;
   }
   .text-display {
     font-size: clamp(40px, 5.5vw, 88px);
     line-height: 0.98;
-    letter-spacing: -0.035em;
+    letter-spacing: 0;
     font-weight: 450;
   }
   .text-h2 {
     font-size: clamp(28px, 3vw, 52px);
     line-height: 1.05;
-    letter-spacing: -0.025em;
+    letter-spacing: 0;
     font-weight: 500;
   }
   .eyebrow {

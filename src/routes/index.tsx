@@ -1,189 +1,261 @@
 import { useEffect, useRef } from "react";
+import { createFileRoute } from "@tanstack/react-router";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Nav } from "@/components/Nav";
 import { RevealText } from "@/components/RevealText";
-import atmosHero from "@/assets/atmos-hero.jpg";
-import interiorMorning from "@/assets/interior-morning.jpg";
-import macroLed from "@/assets/macro-led.jpg";
-import macroFilter from "@/assets/macro-filter.jpg";
+import viviForumApp from "@/assets/vivi/generated/vivi-forum-app.png";
+import viviLaunchKit from "@/assets/vivi/generated/vivi-launch-kit.png";
+import viviMagisterDevice from "@/assets/vivi/generated/vivi-magister-device.png";
+import viviResearchLab from "@/assets/vivi/generated/vivi-research-lab.png";
+import viviService from "@/assets/vivi/generated/vivi-service.png";
+import viviWineMotion from "@/assets/vivi/generated/vivi-wine-motion.png";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const media = {
+  storyVideo:
+    "https://idax-dati.s3.eu-west-3.amazonaws.com/vivis/la_nostra_storia/eccellenza_italiana_mondo.mp4",
+  productVideo:
+    "https://idax-dati.s3.eu-west-3.amazonaws.com/vivis/prodotti/hardware_software_rivoluzione.mp4",
+};
+
 const benefits = [
   {
-    title: "Sleep",
-    body: "Warm evening light and cleaner air help the bedroom settle before you do.",
-    image: interiorMorning,
+    title: "Primo calice",
+    body: "Pressione, ossigenazione e temperatura restano controllate per servire ogni calice con la stessa cura.",
+    image: viviWineMotion,
     tone: "bg-[color:var(--cream)]",
   },
   {
-    title: "Stress relief",
-    body: "A low, steady glow gives the room a calmer rhythm without asking for attention.",
-    image: macroLed,
-    tone: "bg-[color:var(--sage)]",
+    title: "Meno sprechi",
+    body: "La bottiglia puo continuare a generare valore invece di fermarsi dopo l'apertura.",
+    image: viviResearchLab,
+    tone: "bg-[color:var(--mist)]",
   },
   {
-    title: "Clearer skin",
-    body: "Red light moments are built into the object, so recovery feels like part of the room.",
-    image: atmosHero,
-    tone: "bg-[color:var(--cream)]",
-  },
-  {
-    title: "Mood",
-    body: "Full-spectrum light moves from crisp daylight to amber evening with a slow cadence.",
-    image: macroLed,
+    title: "Piu rotazione",
+    body: "Il vino al calice diventa una proposta piu ampia, sostenibile e facile da raccontare.",
+    image: viviMagisterDevice,
     tone: "bg-[color:var(--cream-elev)]",
   },
   {
-    title: "Cognition",
-    body: "Daylight tones support focus while the purifier quietly keeps the air moving.",
-    image: macroFilter,
+    title: "Clienti fedeli",
+    body: "Forum Vinarium rende visibile l'esperienza e invita il cliente a tornare per completarla.",
+    image: viviForumApp,
     tone: "bg-[color:var(--cream)]",
   },
   {
-    title: "Allergy relief",
-    body: "Fine dust, pollen, and dander are captured before they collect in the places you rest.",
-    image: macroFilter,
-    tone: "bg-[color:var(--sage)]",
+    title: "AI sommelier",
+    body: "Scanner, abbinamenti e consigli aiutano staff e ospiti a scegliere con piu sicurezza.",
+    image: viviForumApp,
+    tone: "bg-[color:var(--mist)]",
   },
   {
-    title: "Cleaner lungs",
-    body: "Continuous filtration is tuned for daily life: quiet, automatic, and always present.",
-    image: interiorMorning,
+    title: "Formazione",
+    body: "La prima attivazione include accompagnamento operativo per portare il sistema dentro il servizio.",
+    image: viviService,
     tone: "bg-[color:var(--cream-elev)]",
   },
   {
-    title: "Productivity",
-    body: "Better air and brighter mornings make the workspace feel lighter without visual noise.",
-    image: atmosHero,
+    title: "Esclusiva",
+    body: "L'accesso early-bird punta a proteggere il vantaggio competitivo dei primi partner sul territorio.",
+    image: viviLaunchKit,
     tone: "bg-[color:var(--cream)]",
+  },
+  {
+    title: "Supporto",
+    body: "Assistenza dedicata e tecnologia protetta accompagnano il locale dopo l'installazione.",
+    image: viviResearchLab,
+    tone: "bg-[color:var(--mist)]",
   },
 ];
 
 const capabilities = [
   {
-    eyebrow: "01 / Air",
-    title: "Clean air, always.",
-    body: "A medical-grade HEPA H13 layer removes 99.95% of airborne particulates — pollen, dander, smoke, ultrafine dust — before they ever reach you.",
+    eyebrow: "01 / Hardware",
+    title: "Magister Bibendi",
+    body: "Il dispositivo versa vino senza aprire la bottiglia: ago guidato, pressione controllata e ricondizionamento elettronico lavorano insieme per preservare il contenuto.",
   },
   {
-    eyebrow: "02 / Light",
-    title: "Light that follows the sun.",
-    body: "Tunable full-spectrum LEDs trace the day from amber dawn to cool noon back to candle-warm evening — quietly tuning your circadian rhythm.",
+    eyebrow: "02 / App",
+    title: "Forum Vinarium",
+    body: "Una cantina digitale con AI: riconoscimento etichette, calici rimanenti, monitoraggio della qualita e consigli di degustazione.",
   },
   {
-    eyebrow: "03 / Calm",
-    title: "Quiet by design.",
-    body: "A low-noise impeller and felt-lined chamber bring filtration below 22dB. Presence is sensed, never heard.",
+    eyebrow: "03 / Valore",
+    title: "Vino vivo, sprechi bassi",
+    body: "La stessa bottiglia puo essere valorizzata nel tempo, ampliando la vendita al calice e riducendo l'ossidazione prematura.",
   },
 ];
 
 const cinemaLines = [
-  "A home should breathe with you.",
-  "Light your days.",
-  "Rest with your nights.",
-  "Make wellness part of the room.",
+  "Il vino non finisce all'apertura.",
+  "Ogni bottiglia puo restare viva.",
+  "Ogni calice puo conservare valore.",
+  "VIVI unisce tradizione, ricerca e AI.",
 ];
 
 const cinemaCards = [
   {
-    title: "Clean air",
-    body: "Medical-grade filtration removes fine particulates before they reach you.",
-    symbol: "01",
+    title: "Cuore irpino",
+    body: "VIVI nasce dalla passione di tre ragazzi irpini e da studi universitari applicati al vino e alla ristorazione.",
+    symbol: "AV",
   },
   {
-    title: "Natural rhythm",
-    body: "Full-spectrum light warms and cools with the day instead of demanding attention.",
-    symbol: "02",
+    title: "Ricerca protetta",
+    body: "Brevetto depositato, tecnologia protetta e sviluppo continuo per trasformare un problema quotidiano in vantaggio operativo.",
+    symbol: "IP",
   },
   {
-    title: "Quiet presence",
-    body: "A calm object that works in the background, designed to be kept for years.",
-    symbol: "03",
+    title: "Per il servizio",
+    body: "Ristoranti, wine bar ed enoteche possono proporre piu etichette al calice senza accettare sprechi come costo inevitabile.",
+    symbol: "HO",
   },
   {
-    title: "Built to belong",
-    body: "Materials, light, and airflow are treated as one interior object instead of separate gadgets.",
-    symbol: "04",
+    title: "Esperienza digitale",
+    body: "Forum Vinarium estende la degustazione con app, AI sommelier, cantina virtuale e tracciamento delle bottiglie ricondizionate.",
+    symbol: "AI",
   },
 ];
 
 const featurePanels = [
   {
-    image: atmosHero,
-    title: "Air and light",
-    body: "ATMOS combines filtration and circadian lighting inside one quiet piece of furniture.",
-    position: "top-[18%] md:top-[22%]",
+    image: viviWineMotion,
+    title: "Ogni calice come fosse il primo",
+    body: "Magister Bibendi lavora sulla conservazione dopo l'apertura, mantenendo il gusto autentico calice dopo calice.",
+    position: "top-[12%] md:top-[16%]",
   },
   {
-    image: macroLed,
-    title: "Mood lighting",
-    body: "The LED body shifts from soft amber to clear daylight with a slow, natural cadence.",
-    position: "top-[38%] md:top-[40%]",
+    image: viviMagisterDevice,
+    title: "Mescita automatizzata",
+    body: "Il sistema permette di servire piu calici dalla stessa bottiglia, con controllo e ripetibilita nel tempo.",
+    position: "top-[28%] md:top-[30%]",
   },
   {
-    image: macroFilter,
-    title: "Filtered calm",
-    body: "Layered filtration and a tuned impeller keep the experience silent and continuous.",
-    position: "top-[54%] md:top-[56%]",
+    image: viviForumApp,
+    title: "Forum Vinarium",
+    body: "L'app mostra vini ricondizionati, calici disponibili e consigli di degustazione per rendere l'esperienza memorabile.",
+    position: "top-[44%] md:top-[46%]",
+  },
+  {
+    image: viviResearchLab,
+    title: "Tecnologia brevettata",
+    body: "Ricerca universitaria, R&D e brevetto internazionale danno ai partner un sistema difficile da replicare.",
+    position: "top-[58%] md:top-[60%]",
   },
 ];
 
 const tech = [
   {
     n: "01",
-    t: "HEPA H13 filtration",
-    d: "Three-stage capture — pre-filter, activated carbon, true HEPA — rated to 0.1 micron.",
+    t: "Ago guidato e ricondizionamento",
+    d: "L'inserimento controllato preserva il tappo e permette alla bottiglia di essere conservata come se fosse nuova, con minor volume interno.",
   },
   {
     n: "02",
-    t: "Full-spectrum tunable LED",
-    d: "2700K–6500K with circadian schedule, 95 CRI, dimmable to 1%.",
+    t: "Pressione e ossigenazione",
+    d: "La mescita viene controllata per ridurre ossidazione prematura e perdita di qualita organolettica.",
   },
   {
     n: "03",
-    t: "Particulate sensor",
-    d: "Laser PM2.5 and VOC sensing, auto-modulating fan speed in real time.",
+    t: "Cantina digitale",
+    d: "Forum Vinarium traccia bottiglie, calici rimanenti, periodo di conservazione e dati utili al servizio.",
   },
   {
     n: "04",
-    t: "Low-noise impeller",
-    d: "Custom 7-blade impeller suspended on silicone dampers. 22dB at night mode.",
+    t: "AI sommelier",
+    d: "Scanner visivo, abbinamenti, temperature ideali e suggerimenti aiutano ospiti e personale a scegliere meglio.",
   },
 ];
 
+const stats = [
+  { v: 7, l: "calici potenziali dalla stessa bottiglia", suffix: "+" },
+  { v: 50, l: "ROI per bottiglia al calice indicato", suffix: "%" },
+  { v: 45, l: "K euro di risparmio medio annuo sprechi indicato", suffix: "K" },
+  { v: 3, l: "ragazzi irpini dietro VIVI", suffix: "" },
+];
+
 const specs = [
-  ["Dimensions", "Ø 280 × 720 mm"],
-  ["Materials", "Oak / Walnut / Linen-pressed shell"],
-  ["CADR", "320 m³/h"],
-  ["Filter life", "12 months"],
-  ["Power", "45W typical"],
-  ["Connectivity", "Wi-Fi · BLE"],
-  ["Warranty", "5 years"],
+  ["Societa", "Vivi S.R.L. - Startup innovativa"],
+  ["Prodotti", "Magister Bibendi / Forum Vinarium"],
+  ["Settore", "Vino, ristorazione, enoteche e hospitality"],
+  ["Tecnologia", "Brevetto depositato / tecnologia protetta"],
+  ["Compatibilita attuale", "Vino fermo; frizzante e spumanti in sviluppo"],
+  ["App", "Scanner, AI sommelier, cantina virtuale, qualita in tempo reale"],
+  ["Sede", "Atripalda (AV), Italia"],
+  ["Contatto", "vivi.commerciale@gmail.com"],
+];
+
+const awards = [
+  ["Invitalia", "3° posto nazionale"],
+  ["Start Cup Campania", "Premio speciale studenti"],
+  ["SeiUniSa", "Classificati 1° posto"],
+  ["DevelHope StartCup", "Tra i 5 vincitori della startup"],
+];
+
+const offerCards = [
+  {
+    title: "Posti limitati",
+    body: "Primo lotto in produzione limitata, con precedenza per chi entra ora in lista.",
+    image: viviLaunchKit,
+    span: "md:col-span-5 md:row-span-2",
+    min: "min-h-[420px] md:min-h-[620px]",
+  },
+  {
+    title: "Early bird",
+    body: "Prezzo riservato e accesso prioritario ai primi tester.",
+    image: viviWineMotion,
+    span: "md:col-span-3",
+    min: "min-h-[250px]",
+  },
+  {
+    title: "Formazione gratis",
+    body: "Sessione operativa per portare il sistema dentro il lavoro dello staff.",
+    image: viviService,
+    span: "md:col-span-4",
+    min: "min-h-[250px]",
+  },
+  {
+    title: "Supporto e assistenza",
+    body: "Accompagnamento tecnico dedicato dopo l'attivazione.",
+    image: viviResearchLab,
+    span: "md:col-span-3",
+    min: "min-h-[250px]",
+  },
+  {
+    title: "Esclusiva territoriale",
+    body: "Un vantaggio competitivo concreto per chi introduce VIVI nella propria zona.",
+    image: viviLaunchKit,
+    span: "md:col-span-4",
+    min: "min-h-[250px]",
+  },
 ];
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    links: [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],
     meta: [
-      { title: "AYOCIN — Where design meets your well-being" },
+      { title: "VIVI - Innovazione italiana per vino e ristorazione" },
       {
         name: "description",
         content:
-          "AYOCIN creates smart interior pieces that combine advanced health technology with elegant, timeless design. Meet ATMOS — air and light, in one quiet object.",
+          "Vivi S.R.L. sviluppa Magister Bibendi e Forum Vinarium: tecnologia italiana per conservare il vino dopo l'apertura, ridurre sprechi e valorizzare ogni calice.",
       },
-      { property: "og:title", content: "AYOCIN — Where design meets your well-being" },
+      {
+        property: "og:title",
+        content: "VIVI - Ogni calice come fosse il primo",
+      },
       {
         property: "og:description",
-        content: "Smart wellness furniture from Amsterdam. Meet ATMOS.",
+        content:
+          "Magister Bibendi e Forum Vinarium: hardware, app e AI per la nuova esperienza del vino al calice.",
       },
     ],
   }),
   component: Index,
 });
-
-import { createFileRoute } from "@tanstack/react-router";
 
 function Index() {
   const heroRef = useRef<HTMLElement>(null);
@@ -204,7 +276,6 @@ function Index() {
         return;
       }
 
-      // Reference-style preloader: measured progress, then a soft vertical curtain.
       const loaderProgress = { v: 0 };
       const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
       tl.to(
@@ -248,12 +319,11 @@ function Index() {
         )
         .fromTo(
           heroImgRef.current,
-          { scale: 1.18, y: 70, opacity: 0 },
+          { scale: 1.16, y: 70, opacity: 0 },
           { scale: 1, y: 0, opacity: 1, duration: 1.3 },
           "-=1.05",
         );
 
-      // Hero uses reference-style parallax instead of a long pin, so the next section never goes blank.
       if (heroRef.current && heroImgRef.current) {
         gsap
           .timeline({
@@ -264,13 +334,12 @@ function Index() {
               scrub: 0.9,
             },
           })
-          .to(heroImgRef.current, { scale: 1.12, yPercent: -14, ease: "none" }, 0)
-          .to("[data-hero-title]", { yPercent: -12, opacity: 0.32, ease: "none" }, 0)
+          .to(heroImgRef.current, { scale: 1.09, yPercent: -12, ease: "none" }, 0)
+          .to("[data-hero-title]", { yPercent: -11, opacity: 0.28, ease: "none" }, 0)
           .to("[data-hero-meta]", { y: -35, opacity: 0, ease: "none" }, 0)
-          .to("[data-hero-fog]", { opacity: 0.94, ease: "none" }, 0);
+          .to("[data-hero-fog]", { opacity: 0.95, ease: "none" }, 0);
       }
 
-      // Horizontal benefits scroller
       if (horizRef.current && trackRef.current) {
         const section = horizRef.current;
         const track = trackRef.current;
@@ -295,18 +364,27 @@ function Index() {
         const syncAndUpdateBenefitsRail = () => {
           syncSectionHeight();
           updateBenefitsRail();
+          ScrollTrigger.refresh();
         };
+        const scheduleRailSync = () => requestAnimationFrame(syncAndUpdateBenefitsRail);
 
         syncAndUpdateBenefitsRail();
         gsap.ticker.add(updateBenefitsRail);
         window.addEventListener("resize", syncAndUpdateBenefitsRail, { passive: true });
+        window.addEventListener("load", syncAndUpdateBenefitsRail, { passive: true });
+        track.querySelectorAll("img").forEach((img) => {
+          img.addEventListener("load", scheduleRailSync, { passive: true });
+        });
         cleanupFns.push(() => {
           gsap.ticker.remove(updateBenefitsRail);
           window.removeEventListener("resize", syncAndUpdateBenefitsRail);
+          window.removeEventListener("load", syncAndUpdateBenefitsRail);
+          track.querySelectorAll("img").forEach((img) => {
+            img.removeEventListener("load", scheduleRailSync);
+          });
         });
       }
 
-      // Parallax product image
       gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
         gsap.to(el, {
           yPercent: -16,
@@ -315,7 +393,6 @@ function Index() {
         });
       });
 
-      // Pinned cinematic story: one background, masked lines, drifting glass notes.
       if (cinemaRef.current) {
         const lines = cinemaRef.current.querySelectorAll<HTMLElement>("[data-cinema-line]");
         const cards = cinemaRef.current.querySelectorAll<HTMLElement>("[data-cinema-card]");
@@ -373,7 +450,6 @@ function Index() {
         });
       }
 
-      // Product close-up panels, pinned with crossfading image crops.
       if (featurePinRef.current) {
         const images = featurePinRef.current.querySelectorAll<HTMLElement>("[data-feature-image]");
         const panels = featurePinRef.current.querySelectorAll<HTMLElement>("[data-feature-panel]");
@@ -387,7 +463,7 @@ function Index() {
           scrollTrigger: {
             trigger: featurePinRef.current,
             start: "top top",
-            end: "+=210%",
+            end: `+=${featurePanels.length * 78}%`,
             scrub: 0.8,
             pin: true,
             anticipatePin: 1,
@@ -419,7 +495,6 @@ function Index() {
         });
       }
 
-      // Card and copy stagger
       gsap.utils.toArray<HTMLElement>("[data-motion-copy]").forEach((el) => {
         gsap.from(el, {
           y: 36,
@@ -443,7 +518,6 @@ function Index() {
         });
       });
 
-      // Number count-ups
       gsap.utils.toArray<HTMLElement>("[data-countup]").forEach((el) => {
         const end = Number(el.dataset.countup ?? "100");
         const obj = { v: 0 };
@@ -457,7 +531,7 @@ function Index() {
               duration: 1.6,
               ease: "power1.out",
               onUpdate: () => {
-                el.textContent = obj.v.toFixed(end < 10 ? 2 : 0);
+                el.textContent = obj.v.toFixed(end < 10 ? 0 : 0);
               },
             });
           },
@@ -476,19 +550,18 @@ function Index() {
     <>
       <SmoothScroll />
 
-      {/* Loader */}
       <div
         data-loader
-        className="fixed inset-0 z-[100] overflow-hidden bg-[color:var(--warm-shadow)] text-[color:var(--cream)]"
+        className="fixed inset-0 z-[100] overflow-hidden bg-[color:var(--menu-brown)] text-[color:var(--cream)]"
         style={{ clipPath: "inset(0 0 0 0)" }}
       >
         <img
-          src={atmosHero}
+          src={viviWineMotion}
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 size-full scale-110 object-cover opacity-45 blur-sm"
+          className="absolute inset-0 size-full scale-110 object-cover opacity-35 blur-sm"
         />
-        <div className="absolute inset-0 bg-[color:var(--warm-shadow)]/45" />
+        <div className="absolute inset-0 bg-[color:var(--menu-brown)]/58" />
         <div className="absolute left-4 right-4 top-7 h-px bg-[color:var(--cream)]/18 md:left-5 md:right-5">
           <div
             data-loader-bar
@@ -504,9 +577,9 @@ function Index() {
         <div className="absolute inset-0 flex items-center justify-center">
           <div
             data-loader-logo
-            className="wordmark text-[clamp(30px,5vw,64px)] text-[color:var(--cream)]"
+            className="wordmark text-[clamp(34px,6vw,78px)] text-[color:var(--cream)]"
           >
-            AYOCIN
+            VIVI
           </div>
         </div>
       </div>
@@ -514,33 +587,33 @@ function Index() {
       <Nav />
 
       <main id="top" className="relative">
-        {/* HERO */}
         <section
           ref={heroRef}
-          className="relative min-h-screen overflow-hidden bg-[color:var(--warm-shadow)] px-4 pt-20 text-[color:var(--cream)] md:px-5"
+          className="relative min-h-screen overflow-hidden bg-[color:var(--menu-brown)] px-4 pt-20 text-[color:var(--cream)] md:px-5"
         >
           <img
-            src={interiorMorning}
+            src={viviWineMotion}
             alt=""
             aria-hidden="true"
-            className="absolute inset-0 size-full scale-105 object-cover opacity-40 blur-[2px]"
+            className="absolute inset-0 size-full scale-105 object-cover opacity-70"
           />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(47,36,32,0.22),rgba(47,36,32,0.06)_44%,rgba(194,181,158,0.92)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(34,14,22,0.68),rgba(34,14,22,0.16)_48%,rgba(242,234,218,0.96)_100%)]" />
           <div
             data-hero-fog
-            className="absolute inset-x-0 bottom-0 h-[45vh] bg-[linear-gradient(180deg,transparent,rgba(194,181,158,0.98))] opacity-70"
+            className="absolute inset-x-0 bottom-0 h-[45vh] bg-[linear-gradient(180deg,transparent,rgba(242,234,218,0.98))] opacity-72"
           />
 
           <div className="relative z-10 flex min-h-[calc(100vh-5rem)] flex-col justify-between border-b border-[color:var(--cream)]/18 pb-10 md:pb-11 lg:pb-12">
             <div ref={heroContentRef} className="pt-2">
               <h1
                 data-hero-title
-                className="select-none text-[clamp(58px,16vw,210px)] font-semibold leading-[0.82] text-[color:var(--cream)]"
+                className="select-none text-[clamp(56px,15vw,208px)] font-semibold leading-[0.84] text-[color:var(--cream)]"
               >
-                {["Where design", "meets your", "well-being"].map((line) => (
+                {["Ogni calice", "come fosse", "il primo"].map((line, index, lines) => (
                   <span key={line} className="block overflow-hidden">
                     <span data-hero-line className="block will-change-transform">
                       {line}
+                      {index < lines.length - 1 ? " " : ""}
                     </span>
                   </span>
                 ))}
@@ -549,23 +622,22 @@ function Index() {
 
             <div
               ref={heroImgRef}
-              className="pointer-events-none absolute left-1/2 top-[45%] z-0 h-[72vh] w-[min(62vw,520px)] -translate-x-1/2 -translate-y-1/2 will-change-transform"
+              className="pointer-events-none absolute left-1/2 top-[48%] z-0 hidden aspect-[3/4] h-[62vh] max-h-[660px] min-h-[360px] w-auto -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-sm border border-[color:var(--cream)]/20 bg-[color:var(--menu-brown)]/20 shadow-[0_38px_90px_rgba(24,10,13,0.45)] backdrop-blur-sm will-change-transform md:block"
             >
               <img
-                src={atmosHero}
-                alt="ATMOS smart wellness object"
-                className="size-full object-contain object-center drop-shadow-[0_35px_80px_rgba(35,24,20,0.35)]"
-                width={1280}
-                height={1600}
+                src={viviMagisterDevice}
+                alt="Illustrazione di bottiglia e calice per il sistema VIVI"
+                className="size-full object-cover"
               />
             </div>
 
             <div className="relative z-20 grid gap-5 md:grid-cols-[1fr_auto_1fr] md:items-end">
               <p
                 data-hero-meta
-                className="max-w-[340px] text-[18px] font-medium leading-[1.05] text-[color:var(--ink)]/90 md:text-[24px]"
+                className="max-w-[390px] text-[18px] font-medium leading-[1.08] text-[color:var(--ink)]/92 md:text-[25px]"
               >
-                AYOCIN crafts smart interior pieces that bring air, light, and calm into your home.
+                Innovazione italiana per conservare il vino, ridurre sprechi e valorizzare ogni
+                bottiglia al calice.
               </p>
               <div
                 data-hero-meta
@@ -577,46 +649,42 @@ function Index() {
                 data-hero-meta
                 className="flex flex-wrap gap-3 font-mono text-[11px] font-medium uppercase text-[color:var(--ink)]/82 md:justify-end"
               >
-                <span>• Air purification</span>
-                <span>• Full-spectrum lighting</span>
-                <span>• Red light calm</span>
+                <span>• Magister Bibendi</span>
+                <span>• Forum Vinarium</span>
+                <span>• Made in Italy</span>
               </div>
             </div>
           </div>
-          <style>{`
-            @keyframes scrollcue {
-              0% { transform: translateY(-100%); }
-              60% { transform: translateY(0); }
-              100% { transform: translateY(100%); }
-            }
-          `}</style>
         </section>
 
-        {/* CINEMATIC MANIFESTO */}
         <section
           ref={cinemaRef}
           className="relative h-screen overflow-hidden bg-[color:var(--ink)] text-[color:var(--cream)]"
         >
           <div data-cinema-bg className="absolute inset-0 will-change-transform">
-            <img
-              src={interiorMorning}
-              alt=""
+            <video
+              src={media.storyVideo}
+              poster={viviService}
+              muted
+              autoPlay
+              loop
+              playsInline
               aria-hidden="true"
               className="size-full object-cover"
             />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(217,164,65,0.28),transparent_34%),linear-gradient(180deg,rgba(19,23,16,0.2),rgba(19,23,16,0.62))]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(204,29,65,0.3),transparent_34%),linear-gradient(180deg,rgba(32,10,19,0.24),rgba(32,10,19,0.75))]" />
           </div>
 
           <div className="absolute left-4 top-24 z-10 font-mono text-[10px] uppercase text-[color:var(--cream)]/70 md:left-5">
-            — 01 / Belief
+            - 01 / La missione
           </div>
 
           <div className="absolute inset-0 z-10 grid place-items-center px-5 text-center">
             {cinemaLines.map((line) => (
-              <div key={line} className="absolute max-w-[900px] overflow-hidden px-4">
+              <div key={line} className="absolute max-w-[950px] overflow-hidden px-4">
                 <h2
                   data-cinema-line
-                  className="text-[clamp(36px,6vw,76px)] font-semibold leading-[0.98]"
+                  className="text-[clamp(34px,6vw,78px)] font-semibold leading-[0.98]"
                 >
                   {line}
                 </h2>
@@ -628,12 +696,14 @@ function Index() {
             <article
               key={card.title}
               data-cinema-card
-              className={`absolute z-10 w-[min(78vw,300px)] rounded-md border border-[color:var(--cream)]/14 bg-[color:var(--cream)]/10 p-6 shadow-2xl backdrop-blur-xl ${
+              className={`absolute z-10 w-[min(82vw,320px)] rounded-md border border-[color:var(--cream)]/14 bg-[color:var(--cream)]/10 p-6 shadow-2xl backdrop-blur-xl ${
                 index === 0
-                  ? "right-4 top-[22%] md:right-10"
+                  ? "right-4 top-[20%] md:right-10"
                   : index === 1
-                    ? "left-4 bottom-[18%] md:left-12"
-                    : "right-4 bottom-[12%] md:right-12"
+                    ? "left-4 bottom-[17%] md:left-12"
+                    : index === 2
+                      ? "right-4 bottom-[11%] md:right-12"
+                      : "left-4 top-[18%] md:left-12"
               }`}
             >
               <div className="mb-14 grid size-12 place-items-center rounded-full border border-[color:var(--cream)]/35 font-mono text-[11px]">
@@ -647,14 +717,13 @@ function Index() {
           ))}
         </section>
 
-        {/* ATMOS REVEAL */}
         <section
-          id="atmos"
+          id="prodotti"
           ref={featurePinRef}
           className="relative h-screen overflow-hidden bg-[color:var(--menu-brown)] text-[color:var(--cream)]"
         >
           <div className="absolute left-4 top-24 z-20 font-mono text-[10px] uppercase text-[color:var(--cream)]/65 md:left-5">
-            — 02 / The object
+            - 02 / Prodotti
           </div>
 
           <div className="absolute inset-y-0 left-0 w-[62vw] overflow-hidden">
@@ -672,17 +741,17 @@ function Index() {
             ))}
           </div>
 
-          <div className="absolute inset-y-0 right-4 z-20 w-[min(78vw,330px)] md:right-10">
+          <div className="absolute inset-y-0 right-4 z-20 w-[min(82vw,380px)] md:right-10">
             {featurePanels.map((panel, index) => (
               <article
                 key={panel.title}
                 data-feature-panel
                 className={`absolute right-0 w-full rounded-md border border-[color:var(--cream)]/16 bg-[color:var(--menu-brown)]/72 p-7 shadow-2xl backdrop-blur-2xl ${panel.position}`}
               >
-                <div className="mb-16 grid size-12 place-items-center rounded-full border border-[color:var(--cream)]/35 font-mono text-[11px]">
+                <div className="mb-14 grid size-12 place-items-center rounded-full border border-[color:var(--cream)]/35 font-mono text-[11px]">
                   {String(index + 1).padStart(2, "0")}
                 </div>
-                <h2 className="text-[26px] font-semibold leading-tight">{panel.title}</h2>
+                <h2 className="text-[25px] font-semibold leading-tight">{panel.title}</h2>
                 <p className="mt-4 text-[13px] leading-[1.5] text-[color:var(--cream)]/80">
                   {panel.body}
                 </p>
@@ -691,23 +760,22 @@ function Index() {
           </div>
         </section>
 
-        {/* CAPABILITIES */}
-        <section className="relative px-6 md:px-10 pb-32">
-          <div className="mx-auto max-w-[1440px] grid grid-cols-1 md:grid-cols-3 gap-4">
+        <section className="relative px-6 pb-32 md:px-10">
+          <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-4 md:grid-cols-3">
             {capabilities.map((c, i) => (
               <article
                 key={c.title}
                 data-card
-                className={`group relative p-8 md:p-10 rounded-sm flex flex-col gap-8 min-h-[420px] transition-transform duration-500 hover:-translate-y-2 ${
-                  i === 1 ? "bg-[color:var(--sage)]" : "bg-[color:var(--cream-elev)]"
+                className={`group relative flex min-h-[420px] flex-col gap-8 rounded-sm p-8 transition-transform duration-500 hover:-translate-y-2 md:p-10 ${
+                  i === 1 ? "bg-[color:var(--mist)]" : "bg-[color:var(--cream-elev)]"
                 }`}
               >
                 <div className="flex items-start justify-between">
                   <span className="eyebrow">{c.eyebrow}</span>
                   <span className="font-mono text-[11px] text-[color:var(--ink)]/50">0{i + 1}</span>
                 </div>
-                <h3 className="text-h2 mt-auto max-w-[12ch]">{c.title}</h3>
-                <p className="text-[14px] leading-[1.55] text-[color:var(--ink)]/75 max-w-sm">
+                <h3 className="text-h2 mt-auto max-w-[13ch]">{c.title}</h3>
+                <p className="max-w-sm text-[14px] leading-[1.55] text-[color:var(--ink)]/75">
                   {c.body}
                 </p>
               </article>
@@ -715,25 +783,24 @@ function Index() {
           </div>
         </section>
 
-        {/* HORIZONTAL BENEFITS */}
         <section
-          id="benefits"
+          id="benefici"
           ref={horizRef}
           className="relative min-h-screen bg-[color:var(--cream-elev)]"
         >
           <div className="sticky top-0 h-screen overflow-hidden">
-            <div className="absolute inset-0 opacity-[0.08]">
+            <div className="absolute inset-0 opacity-[0.09]">
               <img
-                src={interiorMorning}
+                src={viviWineMotion}
                 alt=""
                 aria-hidden="true"
                 className="size-full object-cover"
               />
             </div>
             <div className="absolute left-6 top-10 z-20 md:left-10">
-              <div className="eyebrow">— 03 / Benefits</div>
-              <h2 className="mt-8 hidden max-w-[8ch] text-[clamp(44px,7vw,108px)] font-light leading-[0.9] tracking-[-0.03em] md:block">
-                Wellness in motion.
+              <div className="eyebrow">- 03 / Benefici</div>
+              <h2 className="mt-8 hidden max-w-[9ch] text-[clamp(44px,7vw,108px)] font-light leading-[0.9] md:block">
+                Valore in movimento.
               </h2>
             </div>
 
@@ -752,7 +819,7 @@ function Index() {
                 <article
                   key={b.title}
                   data-benefit-panel
-                  className={`grid h-[62vh] w-[78vw] shrink-0 grid-rows-[1fr_auto] overflow-hidden rounded-sm border border-[color:var(--ink)]/12 shadow-[0_24px_70px_rgba(52,42,34,0.13)] md:w-[clamp(360px,34vw,540px)] ${b.tone}`}
+                  className={`grid h-[62vh] w-[78vw] shrink-0 grid-rows-[1fr_auto] overflow-hidden rounded-sm border border-[color:var(--ink)]/12 shadow-[0_24px_70px_rgba(52,24,34,0.13)] md:w-[clamp(360px,34vw,540px)] ${b.tone}`}
                 >
                   <div className="relative overflow-hidden">
                     <img
@@ -762,21 +829,21 @@ function Index() {
                       loading="lazy"
                       className="size-full scale-105 object-cover transition-transform duration-700 hover:scale-110"
                     />
-                    <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,rgba(46,34,29,0.42))]" />
+                    <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,rgba(46,10,22,0.42))]" />
                     <span className="absolute bottom-5 left-5 font-mono text-[11px] text-[color:var(--cream)]/82">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                   </div>
-                  <div className="grid min-h-[190px] content-between p-6 md:p-7">
+                  <div className="grid min-h-[196px] content-between p-6 md:p-7">
                     <div className="flex items-start justify-between gap-5">
-                      <h3 className="max-w-[9ch] text-[clamp(34px,4.2vw,62px)] font-light leading-[0.9] tracking-[-0.03em]">
+                      <h3 className="max-w-[10ch] text-[clamp(32px,4vw,58px)] font-light leading-[0.93]">
                         {b.title}.
                       </h3>
                       <span className="font-mono text-[10px] uppercase text-[color:var(--stone)]">
                         Benefit
                       </span>
                     </div>
-                    <p className="max-w-[31ch] text-[14px] leading-[1.45] text-[color:var(--ink)]/72">
+                    <p className="max-w-[33ch] text-[14px] leading-[1.45] text-[color:var(--ink)]/72">
                       {b.body}
                     </p>
                   </div>
@@ -786,42 +853,45 @@ function Index() {
           </div>
         </section>
 
-        {/* TECHNOLOGY */}
         <section
-          id="technology"
-          className="relative bg-[color:var(--ink)] text-[color:var(--cream)] py-32 md:py-48 px-6 md:px-10 grain"
+          id="tecnologia"
+          className="grain relative bg-[color:var(--ink)] px-6 py-32 text-[color:var(--cream)] md:px-10 md:py-48"
         >
-          <div className="mx-auto max-w-[1440px] grid grid-cols-12 gap-8">
-            <div className="col-span-12 md:col-span-5 space-y-6">
-              <div className="eyebrow text-[color:var(--cream)]/60">— 04 / Technology</div>
-              <RevealText text="Engineered to disappear." as="h2" className="text-display" />
-              <div className="grid grid-cols-2 gap-3 mt-10">
+          <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-8">
+            <div className="col-span-12 space-y-6 md:col-span-5">
+              <div className="eyebrow text-[color:var(--cream)]/60">- 04 / Tecnologia</div>
+              <RevealText
+                text="Hardware, app e AI nello stesso ecosistema."
+                as="h2"
+                className="text-display"
+              />
+              <div className="mt-10 grid grid-cols-2 gap-3">
                 <div className="aspect-square overflow-hidden rounded-sm">
                   <img
-                    src={macroLed}
-                    alt="LED ring macro"
+                    src={viviResearchLab}
+                    alt="Tecnologia brevettata VIVI"
                     loading="lazy"
                     className="size-full object-cover"
                   />
                 </div>
                 <div className="aspect-square overflow-hidden rounded-sm">
                   <img
-                    src={macroFilter}
-                    alt="HEPA filter macro"
+                    src={viviForumApp}
+                    alt="Esperienza Forum Vinarium"
                     loading="lazy"
                     className="size-full object-cover"
                   />
                 </div>
               </div>
             </div>
-            <ol className="col-span-12 md:col-span-6 md:col-start-7 space-y-1">
+            <ol className="col-span-12 space-y-1 md:col-span-6 md:col-start-7">
               {tech.map((t) => (
                 <li
                   key={t.n}
                   data-card
-                  className="group grid grid-cols-12 gap-4 py-8 border-t border-[color:var(--cream)]/15 last:border-b cursor-default"
+                  className="group grid cursor-default grid-cols-12 gap-4 border-t border-[color:var(--cream)]/15 py-8 last:border-b"
                 >
-                  <div className="col-span-2 font-mono text-[12px] text-[color:var(--cream)]/60 pt-1">
+                  <div className="col-span-2 pt-1 font-mono text-[12px] text-[color:var(--cream)]/60">
                     {t.n}
                   </div>
                   <div className="col-span-10">
@@ -829,7 +899,7 @@ function Index() {
                       {t.t}
                       <span className="absolute -bottom-1 left-0 h-px w-0 bg-[color:var(--honey)] transition-all duration-500 group-hover:w-full" />
                     </h3>
-                    <p className="mt-3 text-[15px] leading-[1.55] text-[color:var(--cream)]/70 max-w-prose">
+                    <p className="mt-3 max-w-prose text-[15px] leading-[1.55] text-[color:var(--cream)]/70">
                       {t.d}
                     </p>
                   </div>
@@ -838,18 +908,12 @@ function Index() {
             </ol>
           </div>
 
-          {/* big numbers */}
-          <div className="mx-auto max-w-[1440px] mt-24 grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              { v: 99.95, l: "% particulates captured", suffix: "%" },
-              { v: 22, l: "dB night mode", suffix: "dB" },
-              { v: 320, l: "m³/h CADR", suffix: "" },
-              { v: 12, l: "months filter life", suffix: "" },
-            ].map((s) => (
+          <div className="mx-auto mt-24 grid max-w-[1440px] grid-cols-2 gap-8 md:grid-cols-4">
+            {stats.map((s) => (
               <div key={s.l} className="border-t border-[color:var(--cream)]/15 pt-6">
-                <div className="text-[clamp(40px,4vw,68px)] tracking-[-0.03em] leading-none">
+                <div className="text-[clamp(40px,4vw,68px)] leading-none">
                   <span data-countup={s.v}>0</span>
-                  <span className="font-mono text-[18px] align-top ml-1 text-[color:var(--cream)]/60">
+                  <span className="ml-1 align-top font-mono text-[18px] text-[color:var(--cream)]/60">
                     {s.suffix}
                   </span>
                 </div>
@@ -861,69 +925,75 @@ function Index() {
           </div>
         </section>
 
-        {/* STORY */}
-        <section id="story" className="relative px-6 md:px-10 py-32 md:py-48">
-          <div className="mx-auto max-w-[1440px] grid grid-cols-12 gap-8 items-center">
-            <div className="col-span-12 md:col-span-6 relative aspect-[4/5] overflow-hidden rounded-sm">
-              <div data-parallax className="absolute inset-0 -top-10 -bottom-10">
-                <img
-                  src={interiorMorning}
-                  alt="Morning interior"
-                  loading="lazy"
+        <section id="storia" className="relative px-6 py-32 md:px-10 md:py-48">
+          <div className="mx-auto grid max-w-[1440px] grid-cols-12 items-center gap-8">
+            <div className="relative col-span-12 aspect-[4/5] overflow-hidden rounded-sm md:col-span-6">
+              <div data-parallax className="absolute inset-0 -bottom-10 -top-10">
+                <video
+                  src={media.productVideo}
+                  poster={viviMagisterDevice}
+                  muted
+                  autoPlay
+                  loop
+                  playsInline
+                  aria-label="VIVI hardware e software per il vino"
                   className="size-full object-cover"
                 />
               </div>
             </div>
-            <div className="col-span-12 md:col-span-5 md:col-start-8 space-y-8">
-              <div className="eyebrow">— 05 / Story</div>
+            <div className="col-span-12 space-y-8 md:col-span-5 md:col-start-8">
+              <div className="eyebrow">- 05 / Chi siamo</div>
               <RevealText
-                text="Wellness should feel like furniture, not a gadget."
+                text="Innovazione italiana nata tra universita, vino e ristorazione."
                 as="h2"
                 className="text-display"
               />
               <p className="text-[15px] leading-[1.6] text-[color:var(--ink)]/80">
-                We started AYOCIN in Amsterdam to challenge a quiet assumption — that health
-                technology has to look like health technology. Plastic shells. Blinking lights. Apps
-                that demand attention.
+                VIVI rivoluziona il settore del vino e della ristorazione attraverso tecnologie
+                all'avanguardia nate da studi universitari e dalla passione di tre ragazzi irpini.
               </p>
               <p className="text-[15px] leading-[1.6] text-[color:var(--ink)]/80">
-                ATMOS is our answer: a piece you place in a room because it belongs there, that
-                happens to clean the air you breathe and tune the light around you — gently, all
-                day, for years.
+                La missione e ridurre gli sprechi, aumentare la percezione del valore del prodotto
+                vinicolo e rendere l'esperienza enologica piu accessibile, sostenibile e memorabile.
               </p>
-              <blockquote className="text-h2 italic font-light max-w-[20ch] pt-4 border-t border-[color:var(--border)]">
-                "An object you'd keep for a decade."
+              <blockquote className="text-h2 max-w-[21ch] border-t border-[color:var(--border)] pt-4 font-light italic">
+                "Per vedere il calice sempre mezzo pieno."
               </blockquote>
             </div>
           </div>
         </section>
 
-        {/* SPECS */}
-        <section className="relative bg-[color:var(--cream-elev)] py-24 md:py-32 px-6 md:px-10">
+        <section className="relative bg-[color:var(--cream-elev)] px-6 py-24 md:px-10 md:py-32">
           <div className="mx-auto max-w-[1440px]">
-            <div className="eyebrow mb-10">— 06 / Specifications</div>
+            <div className="eyebrow mb-10">- 06 / Scheda rapida</div>
             <dl className="divide-y divide-[color:var(--border)]">
               {specs.map(([k, v]) => (
-                <div key={k} className="grid grid-cols-12 gap-4 py-5 items-baseline">
-                  <dt className="col-span-5 md:col-span-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[color:var(--stone)]">
+                <div key={k} className="grid grid-cols-12 items-baseline gap-4 py-5">
+                  <dt className="col-span-5 font-mono text-[11px] uppercase tracking-[0.16em] text-[color:var(--stone)] md:col-span-3">
                     {k}
                   </dt>
-                  <dd className="col-span-7 md:col-span-9 text-[16px] md:text-[18px]">{v}</dd>
+                  <dd className="col-span-7 text-[16px] md:col-span-9 md:text-[18px]">{v}</dd>
                 </div>
               ))}
             </dl>
           </div>
         </section>
 
-        {/* MARQUEE */}
-        <section className="relative py-10 border-y border-[color:var(--border)] overflow-hidden">
-          <div className="flex marquee-track whitespace-nowrap text-[clamp(48px,8vw,120px)] tracking-[-0.03em] leading-none">
+        <section className="relative overflow-hidden border-y border-[color:var(--border)] py-10">
+          <div className="marquee-track flex whitespace-nowrap text-[clamp(44px,8vw,118px)] leading-none">
             {Array.from({ length: 2 }).map((_, n) => (
               <div key={n} className="flex shrink-0">
-                {["AYOCIN", "ATMOS", "AMSTERDAM", "2025", "AYOCIN", "ATMOS"].map((w, i) => (
-                  <span key={i} className="px-8 flex items-center gap-8">
+                {[
+                  "VIVI",
+                  "MAGISTER BIBENDI",
+                  "FORUM VINARIUM",
+                  "MADE IN ITALY",
+                  "VINO",
+                  "RISTORAZIONE",
+                ].map((w, i) => (
+                  <span key={i} className="flex items-center gap-8 px-8">
                     <span>{w}</span>
-                    <span className="text-[color:var(--honey)]">✦</span>
+                    <span className="text-[color:var(--honey)]">*</span>
                   </span>
                 ))}
               </div>
@@ -931,64 +1001,127 @@ function Index() {
           </div>
         </section>
 
-        {/* PRE-ORDER */}
-        <section id="preorder" className="relative px-6 md:px-10 py-32 md:py-48">
+        <section className="relative bg-[color:var(--ink)] px-6 py-24 text-[color:var(--cream)] md:px-10 md:py-36">
+          <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-8">
+            <div className="col-span-12 md:col-span-5">
+              <div className="eyebrow text-[color:var(--cream)]/60">- 07 / Riconoscimenti</div>
+              <h2 className="text-display mt-8 max-w-[9ch]">Gia scelti dall'innovazione.</h2>
+            </div>
+            <div className="col-span-12 grid gap-4 md:col-span-7 md:grid-cols-2">
+              {awards.map(([name, body], index) => (
+                <article
+                  key={name}
+                  data-card
+                  className="min-h-[190px] rounded-sm border border-[color:var(--cream)]/12 bg-[color:var(--cream)]/8 p-6 backdrop-blur"
+                >
+                  <div className="font-mono text-[11px] text-[color:var(--cream)]/54">
+                    {String(index + 1).padStart(2, "0")}
+                  </div>
+                  <h3 className="mt-10 text-[26px] font-semibold leading-tight">{name}</h3>
+                  <p className="mt-3 text-[14px] text-[color:var(--cream)]/68">{body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="lista" className="relative px-6 py-32 md:px-10 md:py-48">
           <div className="mx-auto max-w-[1440px]">
-            <div className="relative bg-[color:var(--sage)] rounded-sm px-8 md:px-16 py-24 md:py-32 text-center overflow-hidden grain">
-              <div className="eyebrow mb-8">— 07 / Pre-order</div>
+            <div className="mb-16 max-w-5xl">
+              <div className="eyebrow mb-8">- 08 / Lista esclusiva</div>
+              <RevealText text="La prima produzione e limitata." as="h2" className="text-display" />
+              <p className="mt-7 max-w-3xl text-[16px] leading-[1.65] text-[color:var(--ink)]/76">
+                Chi entra ora nella lista d'attesa ottiene prezzo early-bird, formazione gratuita,
+                supporto tecnico prioritario e la possibilita di introdurre per primo questa
+                esperienza nella propria zona.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+              {offerCards.map((card) => (
+                <article
+                  key={card.title}
+                  data-card
+                  className={`relative overflow-hidden rounded-sm p-6 text-[color:var(--cream)] md:p-8 ${card.span} ${card.min}`}
+                >
+                  <img
+                    src={card.image}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    className="absolute inset-0 size-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(35,9,17,0.16),rgba(35,9,17,0.74))]" />
+                  <div className="relative z-10 flex h-full flex-col justify-end">
+                    <h3 className="text-[clamp(24px,3vw,44px)] font-semibold leading-tight">
+                      {card.title}
+                    </h3>
+                    <p className="mt-3 max-w-sm text-[14px] leading-[1.5] text-[color:var(--cream)]/78">
+                      {card.body}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="contatti" className="relative px-6 pb-32 md:px-10 md:pb-48">
+          <div className="mx-auto max-w-[1440px]">
+            <div className="grain relative overflow-hidden rounded-sm bg-[color:var(--mist)] px-8 py-24 text-center md:px-16 md:py-32">
+              <div className="eyebrow mb-8">- 09 / Contatti</div>
               <RevealText
-                text="Be among the first."
+                text="Porta VIVI nel tuo locale."
                 as="h2"
-                className="text-hero max-w-[14ch] mx-auto"
+                className="text-hero mx-auto max-w-[14ch]"
               />
-              <p className="mt-8 max-w-md mx-auto text-[15px] leading-[1.55] text-[color:var(--ink)]/80">
-                First-ordered, first-delivered. Shipping mid-2025 across Europe.
+              <p className="mx-auto mt-8 max-w-xl text-[15px] leading-[1.55] text-[color:var(--ink)]/80">
+                Scrivici per entrare nella lista, richiedere una demo o valutare Magister Bibendi e
+                Forum Vinarium per il tuo ristorante, wine bar o enoteca.
               </p>
               <a
-                href="https://shop.ayocin.com"
-                className="group mt-12 inline-flex items-center gap-3 rounded-full bg-[color:var(--ink)] text-[color:var(--cream)] px-8 py-5 font-mono text-[12px] uppercase tracking-[0.18em] overflow-hidden relative"
+                href="mailto:vivi.commerciale@gmail.com?subject=Richiesta%20informazioni%20VIVI"
+                className="group relative mt-12 inline-flex items-center gap-3 overflow-hidden rounded-full bg-[color:var(--ink)] px-8 py-5 font-mono text-[12px] uppercase tracking-[0.18em] text-[color:var(--cream)]"
               >
-                <span className="relative z-10">Pre-order ATMOS</span>
+                <span className="relative z-10">vivi.commerciale@gmail.com</span>
                 <span className="relative z-10 transition-transform group-hover:translate-x-1">
-                  →
+                  -&gt;
                 </span>
-                <span className="absolute inset-0 bg-[color:var(--honey)] translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
+                <span className="absolute inset-0 translate-y-full bg-[color:var(--honey)] transition-transform duration-500 group-hover:translate-y-0" />
               </a>
             </div>
           </div>
         </section>
 
-        {/* FOOTER */}
-        <footer className="relative bg-[color:var(--ink)] text-[color:var(--cream)] pt-24 px-6 md:px-10 overflow-hidden">
-          <div className="mx-auto max-w-[1440px] grid grid-cols-12 gap-8 pb-20">
-            <div className="col-span-12 md:col-span-5 space-y-6">
-              <div className="eyebrow text-[color:var(--cream)]/60">Newsletter</div>
-              <h3 className="text-h2 max-w-[14ch]">Slow news from a quiet brand.</h3>
-              <form className="flex items-center border-b border-[color:var(--cream)]/30 pb-3 max-w-sm">
-                <input
-                  type="email"
-                  placeholder="your@email"
-                  className="flex-1 bg-transparent outline-none font-mono text-[14px] placeholder:text-[color:var(--cream)]/40"
-                  aria-label="Email"
-                />
-                <button type="submit" aria-label="Subscribe" className="font-mono text-[14px]">
-                  →
-                </button>
-              </form>
+        <footer className="relative overflow-hidden bg-[color:var(--ink)] px-6 pt-24 text-[color:var(--cream)] md:px-10">
+          <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-8 pb-20">
+            <div className="col-span-12 space-y-6 md:col-span-5">
+              <div className="eyebrow text-[color:var(--cream)]/60">VIVI S.R.L.</div>
+              <h3 className="text-h2 max-w-[15ch]">Innovazione italiana per il vino al calice.</h3>
+              <p className="max-w-sm text-[14px] leading-[1.6] text-[color:var(--cream)]/68">
+                Startup innovativa made in Italy. Brevetto depositato, tecnologia protetta, Magister
+                Bibendi e Forum Vinarium.
+              </p>
             </div>
             {[
-              { h: "Shop", l: ["ATMOS", "Filters", "Accessories"] },
-              { h: "Company", l: ["Story", "Journal", "Press"] },
-              { h: "Legal", l: ["Terms", "Privacy", "Cookies"] },
+              { h: "Prodotti", l: ["Magister Bibendi", "Forum Vinarium", "AI Sommelier"] },
+              { h: "Azienda", l: ["Chi siamo", "Riconoscimenti", "Atripalda (AV)"] },
+              { h: "Legal", l: ["Privacy Policy", "Cookie Policy"] },
             ].map((col) => (
-              <div key={col.h} className="col-span-6 md:col-span-2 md:col-start-auto space-y-4">
+              <div key={col.h} className="col-span-6 space-y-4 md:col-span-2 md:col-start-auto">
                 <div className="eyebrow text-[color:var(--cream)]/60">{col.h}</div>
                 <ul className="space-y-2">
                   {col.l.map((i) => (
                     <li key={i}>
                       <a
-                        href="#"
-                        className="text-[14px] hover:text-[color:var(--honey)] transition-colors"
+                        href={
+                          i === "Privacy Policy"
+                            ? "https://www.iubenda.com/privacy-policy/77309331"
+                            : i === "Cookie Policy"
+                              ? "https://www.iubenda.com/privacy-policy/77309331/cookie-policy"
+                              : "#top"
+                        }
+                        className="text-[14px] transition-colors hover:text-[color:var(--honey)]"
                       >
                         {i}
                       </a>
@@ -999,13 +1132,12 @@ function Index() {
             ))}
           </div>
 
-          <div className="mx-auto max-w-[1440px] flex flex-col md:flex-row justify-between gap-4 py-6 border-t border-[color:var(--cream)]/15 font-mono text-[11px] uppercase tracking-[0.16em] text-[color:var(--cream)]/60">
-            <span>© 2025 AYOCIN · Amsterdam, NL</span>
-            <span>Where design meets your well-being</span>
+          <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-4 border-t border-[color:var(--cream)]/15 py-6 font-mono text-[11px] uppercase tracking-[0.16em] text-[color:var(--cream)]/60 md:flex-row">
+            <span>© {new Date().getFullYear()} VIVI - Tutti i diritti riservati</span>
+            <span>Brevetto depositato • Tecnologia protetta • Made in Italy</span>
           </div>
 
-          {/* giant wordmark */}
-          <div className="relative w-full overflow-hidden -mb-[4vw] select-none pointer-events-none">
+          <div className="relative -mb-[4vw] w-full overflow-hidden select-none">
             <div
               className="text-center font-light leading-[0.8] tracking-[0.02em]"
               style={{
@@ -1014,7 +1146,7 @@ function Index() {
                 color: "transparent",
               }}
             >
-              AYOCIN
+              VIVI
             </div>
           </div>
         </footer>
