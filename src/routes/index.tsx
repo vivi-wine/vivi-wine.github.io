@@ -395,7 +395,6 @@ function Index() {
   const heroRef = useRef<HTMLElement>(null);
   const horizRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const heroImgRef = useRef<HTMLDivElement>(null);
   const heroContentRef = useRef<HTMLDivElement>(null);
   const cinemaRef = useRef<HTMLElement>(null);
   const featurePinRef = useRef<HTMLElement>(null);
@@ -487,15 +486,9 @@ function Index() {
           { y: 20, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.9, stagger: 0.08 },
           "-=0.8",
-        )
-        .fromTo(
-          heroImgRef.current,
-          { scale: 1.16, y: 70, opacity: 0 },
-          { scale: 1, y: 0, opacity: 1, duration: 1.3 },
-          "-=1.05",
         );
 
-      if (heroRef.current && heroImgRef.current) {
+      if (heroRef.current) {
         gsap
           .timeline({
             scrollTrigger: {
@@ -505,7 +498,6 @@ function Index() {
               scrub: 0.9,
             },
           })
-          .to(heroImgRef.current, { scale: 1.09, yPercent: -12, ease: "none" }, 0)
           .to("[data-hero-title]", { yPercent: -11, opacity: 0.28, ease: "none" }, 0)
           .to("[data-hero-meta]", { y: -35, opacity: 0, ease: "none" }, 0)
           .to("[data-hero-fog]", { opacity: 0.95, ease: "none" }, 0);
@@ -719,6 +711,86 @@ function Index() {
     };
   }, []);
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const panelMode = params.get("panel");
+    const loopEnabled =
+      panelMode === "loop" ||
+      params.get("loop") === "1" ||
+      params.get("autoscroll") === "1" ||
+      params.get("kiosk") === "1";
+
+    if (!loopEnabled) return;
+
+    const pixelsPerSecond = Number(params.get("speed") ?? "90");
+    const bottomPauseMs = Number(params.get("pause") ?? "2400");
+    const topPauseMs = Number(params.get("topPause") ?? "900");
+    const startDelayMs = Number(params.get("delay") ?? "3600");
+    const speed = Number.isFinite(pixelsPerSecond) && pixelsPerSecond > 0 ? pixelsPerSecond : 90;
+    const bottomPause =
+      Number.isFinite(bottomPauseMs) && bottomPauseMs >= 0 ? bottomPauseMs : 2400;
+    const topPause = Number.isFinite(topPauseMs) && topPauseMs >= 0 ? topPauseMs : 900;
+    const startDelay = Number.isFinite(startDelayMs) && startDelayMs >= 0 ? startDelayMs : 3600;
+    let animationFrame = 0;
+    let startTimer = 0;
+    let bottomPauseTimer = 0;
+    let topPauseTimer = 0;
+    let previousTime = 0;
+    let active = true;
+
+    const scrollMax = () =>
+      Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+    const requestTick = () => {
+      if (!active) return;
+      animationFrame = requestAnimationFrame(tick);
+    };
+
+    const resetToTop = () => {
+      window.scrollTo({ top: 0, behavior: "auto" });
+      ScrollTrigger.refresh();
+      previousTime = 0;
+      topPauseTimer = window.setTimeout(requestTick, topPause);
+    };
+
+    const tick = (time: number) => {
+      if (!previousTime) previousTime = time;
+      const deltaSeconds = Math.min((time - previousTime) / 1000, 0.08);
+      previousTime = time;
+
+      const max = scrollMax();
+      if (max <= 0) {
+        requestTick();
+        return;
+      }
+
+      const nextY = window.scrollY + speed * deltaSeconds;
+      if (nextY >= max - 2) {
+        window.scrollTo({ top: max, behavior: "auto" });
+        ScrollTrigger.update();
+        previousTime = 0;
+        bottomPauseTimer = window.setTimeout(resetToTop, bottomPause);
+        return;
+      } else {
+        window.scrollTo({ top: nextY, behavior: "auto" });
+        ScrollTrigger.update();
+      }
+
+      requestTick();
+    };
+
+    window.scrollTo({ top: 0, behavior: "auto" });
+    startTimer = window.setTimeout(requestTick, startDelay + topPause);
+
+    return () => {
+      active = false;
+      window.clearTimeout(startTimer);
+      window.clearTimeout(bottomPauseTimer);
+      window.clearTimeout(topPauseTimer);
+      cancelAnimationFrame(animationFrame);
+    };
+  }, []);
+
   return (
     <>
       <SmoothScroll />
@@ -807,17 +879,6 @@ function Index() {
                   </span>
                 ))}
               </h1>
-            </div>
-
-            <div
-              ref={heroImgRef}
-              className="pointer-events-none absolute left-1/2 top-[50%] z-0 hidden aspect-[3/4] h-[58vh] max-h-[620px] min-h-[360px] w-auto -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-sm border border-[color:var(--cream)]/20 bg-[color:var(--menu-brown)]/20 shadow-[0_38px_90px_rgba(24,10,13,0.45)] backdrop-blur-sm will-change-transform xl:block"
-            >
-              <img
-                src={viviDevicePour}
-                alt="Illustrazione di bottiglia e calice per il sistema VIVI"
-                className="size-full object-cover object-[50%_44%]"
-              />
             </div>
 
             <div className="relative z-20 grid gap-5 md:grid-cols-[1fr_auto_1fr] md:items-end">
@@ -924,12 +985,12 @@ function Index() {
                 mescita.
               </p>
             </div>
-            <div className="relative col-span-12 overflow-hidden rounded-sm md:col-span-7">
+            <div className="relative col-span-12 overflow-hidden rounded-sm bg-[#232325] md:col-span-7">
               <img
                 src={viviForumAppUi}
                 alt="Applicazione Forum Vinarium con cantina digitale, scheda vino e stato dispositivo"
                 loading="lazy"
-                className="aspect-[16/10] size-full bg-[#303030] object-contain"
+                className="aspect-[16/10] size-full bg-[#232325] object-contain"
               />
             </div>
             <div className="col-span-12 grid gap-4 md:grid-cols-3">

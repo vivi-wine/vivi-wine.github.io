@@ -9,6 +9,15 @@ export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    const params = new URLSearchParams(window.location.search);
+    const panelLoop =
+      params.get("panel") === "loop" ||
+      params.get("loop") === "1" ||
+      params.get("autoscroll") === "1" ||
+      params.get("kiosk") === "1";
+
+    if (panelLoop) return;
+
     const lenis = new Lenis({
       duration: 1.45,
       easing: (t) => 1 - Math.pow(1 - t, 4),
