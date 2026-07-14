@@ -72,14 +72,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "VIVI - Innovazione italiana per vino e ristorazione" },
+      {
+        name: "description",
+        content:
+          "Tecnologia italiana per conservare il vino dopo l'apertura, ridurre gli sprechi e valorizzare ogni calice.",
+      },
+      { name: "author", content: "VIVI S.R.L." },
+      { property: "og:title", content: "VIVI - Ogni calice come fosse il primo" },
+      {
+        property: "og:description",
+        content: "Magister Bibendi e Forum Vinarium per la nuova esperienza del vino al calice.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -96,7 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="it">
       <head>
         <HeadContent />
       </head>

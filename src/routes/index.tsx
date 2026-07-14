@@ -5,10 +5,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Nav } from "@/components/Nav";
 import { RevealText } from "@/components/RevealText";
-import viviDeviceExploded from "@/assets/vivi/generated/vivi-device-exploded.png";
+import viviDeviceExploded from "@/assets/vivi/generated/vivi-device-exploded-premium.webp";
 import viviDevicePour from "@/assets/vivi/generated/vivi-device-pour-behind-bottle.webp";
 import viviDeviceReference from "@/assets/vivi/generated/vivi-device-reference.jpg";
-import viviForumAi from "@/assets/vivi/generated/vivi-forum-ai-styled.webp";
 import viviForumAppUi from "@/assets/vivi/generated/vivi-forum-app-ui-styled-v2.webp";
 import viviForumLoyalty from "@/assets/vivi/generated/vivi-forum-loyalty-styled.webp";
 import viviForumRotation from "@/assets/vivi/generated/vivi-forum-rotation-styled.webp";
@@ -17,9 +16,8 @@ import viviMissionAppCellar from "@/assets/vivi/generated/vivi-mission-app-cella
 import viviServiceTraining from "@/assets/vivi/generated/vivi-service-training-styled.webp";
 import viviSupportStatus from "@/assets/vivi/generated/vivi-support-status-styled.webp";
 import viviTeamPhoto from "@/assets/vivi/generated/vivi-team-real-founders.jpeg";
-import viviTerritoryAccess from "@/assets/vivi/generated/vivi-territory-access-styled.webp";
 import viviWasteReduction from "@/assets/vivi/generated/vivi-waste-reduction-styled.webp";
-import viviWineMotion from "@/assets/vivi/generated/vivi-wine-motion.png";
+import viviWineMotion from "@/assets/vivi/generated/vivi-wine-motion-premium.webp";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -47,48 +45,6 @@ const benefits = [
     body: "Forum Vinarium rende visibile l'esperienza e invita il cliente a tornare per completarla.",
     image: viviForumLoyalty,
     tone: "bg-[color:var(--cream)]",
-  },
-  {
-    title: "Sommelier digitale",
-    body: "Scansione, abbinamenti e consigli aiutano squadra e ospiti a scegliere con più sicurezza.",
-    image: viviForumAi,
-    tone: "bg-[color:var(--mist)]",
-  },
-  {
-    title: "Formazione",
-    body: "La prima attivazione include accompagnamento operativo per portare il sistema dentro il servizio.",
-    image: viviServiceTraining,
-    tone: "bg-[color:var(--cream-elev)]",
-  },
-  {
-    title: "Attivazione guidata",
-    body: "L'attivazione guidata organizza il confronto operativo con locali aderenti e realtà del territorio.",
-    image: viviLaunchPilot,
-    tone: "bg-[color:var(--cream)]",
-  },
-  {
-    title: "Supporto",
-    body: "Assistenza dedicata e accompagnamento operativo seguono il locale dopo l'installazione.",
-    image: viviSupportStatus,
-    tone: "bg-[color:var(--mist)]",
-  },
-];
-
-const capabilities = [
-  {
-    eyebrow: "01 / Dispositivo",
-    title: "Magister Bibendi",
-    body: "Il dispositivo si innesta sul tappo, usa ago e ugello dedicati e dosa il vino con pressione controllata.",
-  },
-  {
-    eyebrow: "02 / Applicazione",
-    title: "Forum Vinarium",
-    body: "Una cantina digitale con funzioni intelligenti: riconoscimento delle bottiglie a scaffale, scheda personalizzata del vino e aggiornamento dei calici rimanenti.",
-  },
-  {
-    eyebrow: "03 / Valore",
-    title: "Vino vivo, sprechi bassi",
-    body: "La stessa bottiglia può essere valorizzata nel tempo, ampliando la vendita al calice e riducendo l'ossidazione prematura.",
   },
 ];
 
@@ -239,44 +195,28 @@ const teamSupport = [
 
 const offerCards = [
   {
-    title: "Percorso guidato",
-    body: "Un percorso di attivazione pensato per i locali interessati.",
+    title: "Dimostrazione dedicata",
+    body: "Vediamo insieme carta vini, servizio e obiettivi del tuo locale.",
     image: viviLaunchPilot,
     imageClass: "object-contain bg-[color:var(--ink)]",
-    span: "md:col-span-5 md:row-span-2",
-    min: "min-h-[420px] md:min-h-[620px]",
+    span: "md:col-span-4",
+    min: "min-h-[340px]",
   },
   {
-    title: "Contatto diretto",
-    body: "Aggiornamenti dedicati e confronto operativo per valutare l'attivazione.",
-    image: viviDevicePour,
-    imageClass: "object-cover",
-    span: "md:col-span-3",
-    min: "min-h-[250px]",
-  },
-  {
-    title: "Formazione gratis",
-    body: "Sessione operativa per portare il sistema dentro il lavoro della squadra.",
+    title: "Formazione operativa",
+    body: "La squadra impara a integrare VIVI nel servizio quotidiano.",
     image: viviServiceTraining,
     imageClass: "object-contain bg-[color:var(--cream-elev)]",
     span: "md:col-span-4",
-    min: "min-h-[250px]",
+    min: "min-h-[340px]",
   },
   {
     title: "Supporto e assistenza",
     body: "Accompagnamento tecnico dedicato dopo l'attivazione.",
     image: viviSupportStatus,
     imageClass: "object-contain bg-[color:var(--cream-elev)]",
-    span: "md:col-span-3",
-    min: "min-h-[250px]",
-  },
-  {
-    title: "Area da valutare",
-    body: "Un ingresso coordinato per chi valuta VIVI nella propria zona.",
-    image: viviTerritoryAccess,
-    imageClass: "object-contain bg-[color:var(--ink)]",
     span: "md:col-span-4",
-    min: "min-h-[250px]",
+    min: "min-h-[340px]",
   },
 ];
 
@@ -308,9 +248,9 @@ function TechnologySection() {
   return (
     <section
       id="tecnologia"
-      className="grain relative bg-[color:var(--ink)] px-6 py-28 text-[color:var(--cream)] md:px-10 md:py-40"
+      className="grain relative bg-[color:var(--ink)] px-6 py-20 text-[color:var(--cream)] md:px-10 md:py-40"
     >
-      <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-8">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-0 gap-y-8 md:gap-8">
         <div className="col-span-12 max-w-3xl space-y-6 lg:col-span-5">
           <div className="eyebrow text-[color:var(--cream)]/60">- 04 / Tecnologia</div>
           <RevealText
@@ -325,7 +265,10 @@ function TechnologySection() {
           </p>
         </div>
         <div className="col-span-12 lg:col-span-7">
-          <div className="overflow-hidden rounded-sm border border-[color:var(--cream)]/14 bg-[color:var(--cream)]/8">
+          <div
+            data-image-reveal
+            className="overflow-hidden rounded-sm border border-[color:var(--cream)]/14 bg-[color:var(--cream)]/8"
+          >
             <img
               src={viviDeviceExploded}
               alt="Vista esplosa del dispositivo VIVI con scocche, aghi e ugelli"
@@ -440,10 +383,23 @@ function Index() {
         gsap.set("[data-cinema-card]", { y: 0, autoAlpha: 1, filter: "blur(0px)" });
         gsap.set("[data-feature-image]", { autoAlpha: 1, scale: 1 });
         gsap.set("[data-feature-panel]", { y: 0, autoAlpha: 1, filter: "blur(0px)" });
+        gsap.set("[data-image-reveal]", { clipPath: "inset(0% 0% 0% 0%)" });
+        gsap.set("[data-image-reveal] img", { scale: 1 });
         gsap.utils.toArray<HTMLElement>("[data-countup]").forEach((el) => {
           el.textContent = el.dataset.countup ?? el.textContent;
         });
         return;
+      }
+
+      const desktopMotion = window.matchMedia("(min-width: 768px)").matches;
+
+      const scrollProgressBar = document.querySelector<HTMLElement>("[data-scroll-progress-bar]");
+      if (scrollProgressBar) {
+        ScrollTrigger.create({
+          start: 0,
+          end: "max",
+          onUpdate: (self) => gsap.set(scrollProgressBar, { scaleX: self.progress }),
+        });
       }
 
       const loaderProgress = { v: 0 };
@@ -452,7 +408,7 @@ function Index() {
         loaderProgress,
         {
           v: 100,
-          duration: 1.35,
+          duration: 0.65,
           ease: "power2.inOut",
           onUpdate: () => {
             if (counterRef.current) {
@@ -462,30 +418,41 @@ function Index() {
         },
         0,
       )
-        .to("[data-loader-bar]", { scaleX: 1, duration: 1.35, ease: "power2.inOut" }, 0)
+        .to("[data-loader-bar]", { scaleX: 1, duration: 0.65, ease: "power2.inOut" }, 0)
         .fromTo(
           "[data-loader-logo]",
           { yPercent: 50, opacity: 0 },
-          { yPercent: 0, opacity: 1, duration: 0.9 },
-          0.12,
+          { yPercent: 0, opacity: 1, duration: 0.5 },
+          0.06,
         )
         .to(
           "[data-loader]",
-          { clipPath: "inset(0 0 100% 0)", duration: 1.05, ease: "expo.inOut" },
-          "+=0.2",
+          { clipPath: "inset(0 0 100% 0)", duration: 0.62, ease: "expo.inOut" },
+          "+=0.04",
         )
-        .fromTo("[data-site-header]", { yPercent: -100 }, { yPercent: 0, duration: 0.9 }, "-=0.45")
+        .fromTo("[data-site-header]", { yPercent: -100 }, { yPercent: 0, duration: 0.6 }, "-=0.35")
+        .fromTo(
+          "[data-hero-media]",
+          { scale: 1.16, filter: "saturate(0.78) brightness(0.84)" },
+          {
+            scale: 1.05,
+            filter: "saturate(1) brightness(1)",
+            duration: 1.25,
+            ease: "power3.out",
+          },
+          "-=0.55",
+        )
         .fromTo(
           heroContentRef.current?.querySelectorAll("[data-hero-line]") ?? [],
           { yPercent: 118 },
-          { yPercent: 0, duration: 1.15, stagger: 0.08, ease: "expo.out" },
-          "-=0.65",
+          { yPercent: 0, duration: 0.85, stagger: 0.06, ease: "expo.out" },
+          "<0.08",
         )
         .fromTo(
           "[data-hero-meta]",
           { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.9, stagger: 0.08 },
-          "-=0.8",
+          { y: 0, opacity: 1, duration: 0.65, stagger: 0.06 },
+          "<0.16",
         );
 
       if (heroRef.current) {
@@ -498,15 +465,18 @@ function Index() {
               scrub: 0.9,
             },
           })
+          .to("[data-hero-media]", { scale: 1.13, yPercent: 3, ease: "none" }, 0)
           .to("[data-hero-title]", { yPercent: -11, opacity: 0.28, ease: "none" }, 0)
           .to("[data-hero-meta]", { y: -35, opacity: 0, ease: "none" }, 0)
           .to("[data-hero-fog]", { opacity: 0.95, ease: "none" }, 0);
       }
 
-      if (horizRef.current && trackRef.current) {
+      if (desktopMotion && horizRef.current && trackRef.current) {
         const section = horizRef.current;
         const track = trackRef.current;
         const progress = section.querySelector<HTMLElement>("[data-benefit-progress]");
+        const benefitImages = track.querySelectorAll<HTMLElement>("[data-benefit-image]");
+        gsap.set(benefitImages, { scale: 1.05, transformOrigin: "center" });
         const distance = () => Math.max(0, track.scrollWidth - window.innerWidth + 48);
         const syncSectionHeight = () => {
           section.style.height = `${distance() + window.innerHeight}px`;
@@ -520,6 +490,7 @@ function Index() {
           );
 
           gsap.set(track, { x: -distance() * scrollProgress });
+          gsap.set(benefitImages, { xPercent: -4 * scrollProgress });
           if (progress) {
             gsap.set(progress, { scaleX: scrollProgress });
           }
@@ -557,7 +528,23 @@ function Index() {
         });
       });
 
-      if (cinemaRef.current) {
+      gsap.utils.toArray<HTMLElement>("[data-image-reveal]").forEach((el) => {
+        if (el.offsetParent === null) return;
+        const image = el.querySelector<HTMLElement>("img");
+        const reveal = gsap.timeline({
+          scrollTrigger: { trigger: el, start: "top 88%", once: true },
+        });
+        reveal.fromTo(
+          el,
+          { clipPath: "inset(7% 7% 7% 7%)" },
+          { clipPath: "inset(0% 0% 0% 0%)", duration: 1.05, ease: "expo.out" },
+        );
+        if (image) {
+          reveal.fromTo(image, { scale: 1.08 }, { scale: 1, duration: 1.3, ease: "power3.out" }, 0);
+        }
+      });
+
+      if (desktopMotion && cinemaRef.current) {
         const lines = cinemaRef.current.querySelectorAll<HTMLElement>("[data-cinema-line]");
         const cards = cinemaRef.current.querySelectorAll<HTMLElement>("[data-cinema-card]");
 
@@ -570,7 +557,7 @@ function Index() {
           scrollTrigger: {
             trigger: cinemaRef.current,
             start: "top top",
-            end: "+=285%",
+            end: "+=220%",
             scrub: 0.8,
             pin: true,
             anticipatePin: 1,
@@ -614,7 +601,7 @@ function Index() {
         });
       }
 
-      if (featurePinRef.current) {
+      if (desktopMotion && featurePinRef.current) {
         const images = featurePinRef.current.querySelectorAll<HTMLElement>("[data-feature-image]");
         const panels = featurePinRef.current.querySelectorAll<HTMLElement>("[data-feature-panel]");
 
@@ -627,7 +614,7 @@ function Index() {
           scrollTrigger: {
             trigger: featurePinRef.current,
             start: "top top",
-            end: `+=${featurePanels.length * 78}%`,
+            end: `+=${featurePanels.length * 60}%`,
             scrub: 0.8,
             pin: true,
             anticipatePin: 1,
@@ -663,7 +650,7 @@ function Index() {
         gsap.from(el, {
           y: 36,
           opacity: 0,
-          filter: "blur(8px)",
+          filter: desktopMotion ? "blur(8px)" : "blur(0px)",
           duration: 1,
           ease: "power3.out",
           scrollTrigger: { trigger: el, start: "top 86%", once: true },
@@ -674,7 +661,7 @@ function Index() {
         gsap.from(el, {
           y: 28,
           opacity: 0,
-          filter: "blur(4px)",
+          filter: desktopMotion ? "blur(4px)" : "blur(0px)",
           duration: 0.72,
           ease: "power3.out",
           delay: (i % 4) * 0.06,
@@ -727,8 +714,7 @@ function Index() {
     const topPauseMs = Number(params.get("topPause") ?? "900");
     const startDelayMs = Number(params.get("delay") ?? "3600");
     const speed = Number.isFinite(pixelsPerSecond) && pixelsPerSecond > 0 ? pixelsPerSecond : 90;
-    const bottomPause =
-      Number.isFinite(bottomPauseMs) && bottomPauseMs >= 0 ? bottomPauseMs : 2400;
+    const bottomPause = Number.isFinite(bottomPauseMs) && bottomPauseMs >= 0 ? bottomPauseMs : 2400;
     const topPause = Number.isFinite(topPauseMs) && topPauseMs >= 0 ? topPauseMs : 900;
     const startDelay = Number.isFinite(startDelayMs) && startDelayMs >= 0 ? startDelayMs : 3600;
     let animationFrame = 0;
@@ -738,8 +724,7 @@ function Index() {
     let previousTime = 0;
     let active = true;
 
-    const scrollMax = () =>
-      Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const scrollMax = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
 
     const requestTick = () => {
       if (!active) return;
@@ -831,6 +816,17 @@ function Index() {
 
       <Nav />
 
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 z-[75] h-[2px] bg-transparent motion-reduce:hidden"
+      >
+        <div
+          data-scroll-progress-bar
+          className="h-full w-full origin-left scale-x-0 bg-[color:var(--honey)] will-change-transform"
+          style={{ transform: "scaleX(0)" }}
+        />
+      </div>
+
       <a
         href="#lista"
         className="fixed bottom-4 right-4 z-40 hidden items-center gap-3 rounded-full border border-[color:var(--cream)]/50 bg-[color:var(--ink)] px-4 py-3 text-[color:var(--cream)] shadow-[0_18px_50px_rgba(34,14,22,0.28)] backdrop-blur-xl transition-transform duration-500 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:flex"
@@ -853,6 +849,7 @@ function Index() {
           className="relative min-h-[100svh] overflow-hidden bg-[color:var(--menu-brown)] px-4 pt-20 text-[color:var(--cream)] md:px-5"
         >
           <img
+            data-hero-media
             src={viviDevicePour}
             alt=""
             aria-hidden="true"
@@ -864,11 +861,11 @@ function Index() {
             className="absolute inset-x-0 bottom-0 h-[45vh] bg-[linear-gradient(180deg,transparent,rgba(242,234,218,0.98))] opacity-72"
           />
 
-          <div className="relative z-10 flex min-h-[calc(100svh-5rem)] flex-col justify-between border-b border-[color:var(--cream)]/18 pb-10 md:pb-11 lg:pb-12">
+          <div className="relative z-10 flex min-h-[calc(100svh-5rem)] flex-col justify-between border-b border-[color:var(--cream)]/18 pb-5 md:pb-9 lg:pb-10">
             <div ref={heroContentRef} className="pt-2">
               <h1
                 data-hero-title
-                className="select-none text-[clamp(48px,11vw,178px)] font-semibold leading-[0.94] text-[color:var(--cream)] md:text-[clamp(60px,10.6vw,164px)] md:leading-[0.92] xl:text-[clamp(78px,11.8vw,188px)] xl:leading-[0.9]"
+                className="select-none text-[clamp(44px,12vw,58px)] font-semibold leading-[0.95] text-[color:var(--cream)] sm:text-[clamp(50px,10vw,72px)] md:text-[clamp(60px,10.6vw,164px)] md:leading-[0.92] xl:text-[clamp(78px,11.8vw,188px)] xl:leading-[0.9]"
               >
                 {["Ogni calice", "come fosse", "il primo"].map((line, index, lines) => (
                   <span key={line} className="block overflow-hidden py-[0.14em]">
@@ -882,22 +879,35 @@ function Index() {
             </div>
 
             <div className="relative z-20 grid gap-5 md:grid-cols-[1fr_auto_1fr] md:items-end">
-              <p
-                data-hero-meta
-                className="max-w-[390px] text-[18px] font-medium leading-[1.08] text-[color:var(--ink)]/92 md:text-[25px]"
-              >
-                Innovazione italiana per conservare il vino, ridurre sprechi e valorizzare ogni
-                bottiglia al calice.
-              </p>
+              <div data-hero-meta className="max-w-[430px]">
+                <p className="text-[17px] font-medium leading-[1.12] text-[color:var(--ink)]/92 md:text-[24px]">
+                  Tecnologia italiana per servire più vini al calice, preservare le bottiglie aperte
+                  e ridurre gli sprechi.
+                </p>
+                <div className="mt-4 flex flex-wrap items-center gap-3 md:mt-5">
+                  <a
+                    href="#lista"
+                    className="inline-flex min-h-11 items-center gap-3 rounded-full bg-[color:var(--ink)] px-5 py-3 font-mono text-[10px] uppercase tracking-[0.13em] text-[color:var(--cream)] transition-transform hover:-translate-y-0.5"
+                  >
+                    Richiedi una demo <span aria-hidden="true">-&gt;</span>
+                  </a>
+                  <a
+                    href="#prodotti"
+                    className="font-mono text-[10px] uppercase tracking-[0.13em] text-[color:var(--ink)]/78 underline decoration-[color:var(--ink)]/30 underline-offset-4"
+                  >
+                    Scopri il sistema
+                  </a>
+                </div>
+              </div>
               <div
                 data-hero-meta
-                className="hidden font-mono text-[11px] font-medium uppercase text-[color:var(--ink)]/78 md:block"
+                className="hidden font-mono text-[11px] font-medium uppercase text-[color:var(--ink)]/78 lg:block"
               >
                 Scorri
               </div>
               <div
                 data-hero-meta
-                className="flex flex-wrap gap-3 font-mono text-[11px] font-medium uppercase text-[color:var(--ink)]/82 md:justify-end md:pr-36 xl:pr-0"
+                className="hidden flex-wrap gap-3 font-mono text-[10px] font-medium uppercase text-[color:var(--ink)]/82 lg:flex lg:justify-end lg:pr-24 xl:pr-0"
               >
                 <span>• Magister Bibendi</span>
                 <span>• Forum Vinarium</span>
@@ -910,7 +920,7 @@ function Index() {
         <section
           id="missione"
           ref={cinemaRef}
-          className="relative h-[100svh] overflow-hidden bg-[color:var(--ink)] text-[color:var(--cream)] motion-reduce:h-auto motion-reduce:overflow-visible motion-reduce:py-28"
+          className="relative overflow-hidden bg-[color:var(--ink)] py-24 text-[color:var(--cream)] md:h-[100svh] md:py-0 motion-reduce:h-auto motion-reduce:overflow-visible motion-reduce:py-28"
         >
           <div
             data-cinema-bg
@@ -925,11 +935,35 @@ function Index() {
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(204,29,65,0.3),transparent_34%),linear-gradient(180deg,rgba(32,10,19,0.24),rgba(32,10,19,0.75))]" />
           </div>
 
-          <div className="absolute left-4 top-24 z-10 font-mono text-[10px] uppercase text-[color:var(--cream)]/70 motion-reduce:relative motion-reduce:left-auto motion-reduce:top-auto motion-reduce:mx-auto motion-reduce:max-w-[1440px] motion-reduce:px-6 md:left-5">
+          <div className="relative z-10 mx-auto max-w-[1440px] px-6 font-mono text-[10px] uppercase text-[color:var(--cream)]/70 md:absolute md:left-5 md:top-24 md:px-0 motion-reduce:relative motion-reduce:left-auto motion-reduce:top-auto motion-reduce:mx-auto motion-reduce:max-w-[1440px] motion-reduce:px-6">
             - 01 / La missione
           </div>
 
-          <div className="absolute inset-0 z-10 grid place-items-center px-5 text-center motion-reduce:relative motion-reduce:inset-auto motion-reduce:mx-auto motion-reduce:mt-10 motion-reduce:max-w-[1100px] motion-reduce:place-items-start motion-reduce:gap-5 motion-reduce:px-6 motion-reduce:text-left">
+          <div className="relative z-10 mx-auto mt-9 max-w-[1440px] px-6 md:hidden">
+            <h2
+              data-motion-copy
+              className="max-w-[11ch] text-[clamp(40px,12vw,58px)] font-semibold leading-[0.96]"
+            >
+              Dal ripiano al calice, tutto resta visibile.
+            </h2>
+            <ol className="mt-14 divide-y divide-[color:var(--cream)]/16 border-y border-[color:var(--cream)]/16">
+              {cinemaCards.map((card) => (
+                <li key={card.title} className="grid grid-cols-[42px_1fr] gap-4 py-6">
+                  <span className="font-mono text-[11px] text-[color:var(--honey)]">
+                    {card.symbol}
+                  </span>
+                  <div>
+                    <h3 className="text-[22px] font-semibold leading-tight">{card.title}</h3>
+                    <p className="mt-2 text-[14px] leading-[1.5] text-[color:var(--cream)]/72">
+                      {card.body}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="absolute inset-0 z-10 hidden place-items-center px-5 text-center md:grid motion-reduce:relative motion-reduce:inset-auto motion-reduce:mx-auto motion-reduce:mt-10 motion-reduce:max-w-[1100px] motion-reduce:place-items-start motion-reduce:gap-5 motion-reduce:px-6 motion-reduce:text-left">
             {cinemaLines.map((line) => (
               <div
                 key={line}
@@ -949,7 +983,7 @@ function Index() {
             <article
               key={card.title}
               data-cinema-card
-              className={`absolute z-10 w-[min(82vw,320px)] rounded-md border border-[color:var(--cream)]/14 bg-[color:var(--cream)]/10 p-6 shadow-2xl backdrop-blur-xl motion-reduce:relative motion-reduce:!bottom-auto motion-reduce:!left-auto motion-reduce:!right-auto motion-reduce:!top-auto motion-reduce:mx-auto motion-reduce:mt-4 motion-reduce:w-[min(88vw,420px)] ${
+              className={`absolute z-10 hidden w-[min(82vw,320px)] rounded-md border border-[color:var(--cream)]/14 bg-[color:var(--cream)]/10 p-6 shadow-2xl backdrop-blur-xl md:block motion-reduce:relative motion-reduce:!bottom-auto motion-reduce:!left-auto motion-reduce:!right-auto motion-reduce:!top-auto motion-reduce:mx-auto motion-reduce:mt-4 motion-reduce:w-[min(88vw,420px)] ${
                 index === 0
                   ? "right-4 top-[18%] md:right-10"
                   : index === 1
@@ -970,12 +1004,12 @@ function Index() {
           ))}
         </section>
 
-        <section id="app" className="relative bg-[color:var(--cream)] px-6 py-28 md:px-10 md:py-40">
-          <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-8">
+        <section id="app" className="relative bg-[color:var(--cream)] px-6 py-20 md:px-10 md:py-40">
+          <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-0 gap-y-8 md:gap-8">
             <div className="col-span-12 md:col-span-5">
               <div className="eyebrow">- 02 / Vantaggio digitale</div>
               <RevealText
-                text="L'applicazione rende visibile ciò che prima restava nascosto in cantina."
+                text="La tua cantina, visibile prima del servizio."
                 as="h2"
                 className="text-display mt-8"
               />
@@ -984,13 +1018,22 @@ function Index() {
                 sono pronti al calice, apre una scheda personalizzata e aggiorna lo stato dopo ogni
                 mescita.
               </p>
+              <a
+                href="#lista"
+                className="mt-7 inline-flex items-center gap-3 border-b border-[color:var(--ink)]/30 pb-1 font-mono text-[10px] uppercase tracking-[0.14em]"
+              >
+                Valuta Forum Vinarium <span aria-hidden="true">-&gt;</span>
+              </a>
             </div>
-            <div className="relative col-span-12 overflow-hidden rounded-sm bg-[#232325] md:col-span-7">
+            <div
+              data-image-reveal
+              className="relative col-span-12 self-start overflow-hidden rounded-sm bg-[#232325] md:col-span-7"
+            >
               <img
                 src={viviForumAppUi}
                 alt="Applicazione Forum Vinarium con cantina digitale, scheda vino e stato dispositivo"
                 loading="lazy"
-                className="aspect-[16/10] size-full bg-[#232325] object-contain"
+                className="aspect-[4/3] h-auto w-full bg-[#232325] object-contain"
               />
             </div>
             <div className="col-span-12 grid gap-4 md:grid-cols-3">
@@ -998,7 +1041,7 @@ function Index() {
                 <article
                   key={title}
                   data-card
-                  className="rounded-sm border border-[color:var(--border)] bg-[color:var(--cream-elev)] p-6 md:p-7"
+                  className="border-t border-[color:var(--border)] py-6 md:p-7"
                 >
                   <div className="font-mono text-[11px] text-[color:var(--stone)]">{n}</div>
                   <h3 className="mt-10 text-[26px] font-semibold leading-tight">{title}</h3>
@@ -1014,13 +1057,53 @@ function Index() {
         <section
           id="prodotti"
           ref={featurePinRef}
-          className="relative h-[100svh] overflow-hidden bg-[color:var(--menu-brown)] text-[color:var(--cream)] motion-reduce:h-auto motion-reduce:overflow-visible motion-reduce:py-28"
+          className="relative overflow-hidden bg-[color:var(--menu-brown)] py-20 text-[color:var(--cream)] md:h-[100svh] md:py-0 motion-reduce:h-auto motion-reduce:overflow-visible motion-reduce:py-28"
         >
-          <div className="absolute left-4 top-24 z-20 font-mono text-[10px] uppercase text-[color:var(--cream)]/65 md:left-5">
+          <div className="mx-auto max-w-[1440px] px-6 md:hidden">
+            <div className="font-mono text-[10px] uppercase text-[color:var(--cream)]/65">
+              - 03 / Il sistema
+            </div>
+            <h2
+              data-motion-copy
+              className="mt-7 max-w-[10ch] text-[clamp(40px,12vw,58px)] font-semibold leading-[0.96]"
+            >
+              Due prodotti, un solo servizio.
+            </h2>
+            <div className="mt-12 space-y-14">
+              {featurePanels.map((panel, index) => (
+                <article key={panel.title}>
+                  <div
+                    data-image-reveal
+                    className="aspect-[4/3] overflow-hidden rounded-sm border border-[color:var(--cream)]/12 bg-black/20"
+                  >
+                    <img
+                      src={panel.image}
+                      alt={panel.title}
+                      loading={index === 0 ? "eager" : "lazy"}
+                      className="size-full object-cover"
+                    />
+                  </div>
+                  <div className="mt-5 grid grid-cols-[42px_1fr] gap-3">
+                    <span className="font-mono text-[11px] text-[color:var(--honey)]">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h3 className="text-[26px] font-semibold leading-tight">{panel.title}</h3>
+                      <p className="mt-3 text-[14px] leading-[1.5] text-[color:var(--cream)]/74">
+                        {panel.body}
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="absolute left-4 top-24 z-20 hidden font-mono text-[10px] uppercase text-[color:var(--cream)]/65 md:left-5 md:block">
             - 03 / Prodotti
           </div>
 
-          <div className="absolute inset-y-0 left-0 w-[62vw] overflow-hidden motion-reduce:relative motion-reduce:inset-auto motion-reduce:left-auto motion-reduce:mx-auto motion-reduce:mt-16 motion-reduce:grid motion-reduce:w-full motion-reduce:max-w-[1440px] motion-reduce:grid-cols-1 motion-reduce:gap-4 motion-reduce:overflow-visible motion-reduce:px-6 motion-reduce:md:grid-cols-2 motion-reduce:md:px-10">
+          <div className="absolute inset-y-0 left-0 hidden w-[62vw] overflow-hidden md:block motion-reduce:relative motion-reduce:inset-auto motion-reduce:left-auto motion-reduce:mx-auto motion-reduce:mt-16 motion-reduce:grid motion-reduce:w-full motion-reduce:max-w-[1440px] motion-reduce:grid-cols-1 motion-reduce:gap-4 motion-reduce:overflow-visible motion-reduce:px-6 motion-reduce:md:grid-cols-2 motion-reduce:md:px-10">
             {featurePanels.map((panel, index) => (
               <img
                 key={panel.title}
@@ -1035,7 +1118,7 @@ function Index() {
             ))}
           </div>
 
-          <div className="absolute inset-y-0 right-4 z-20 w-[min(82vw,380px)] motion-reduce:relative motion-reduce:inset-auto motion-reduce:right-auto motion-reduce:mx-auto motion-reduce:mt-6 motion-reduce:grid motion-reduce:w-full motion-reduce:max-w-[1440px] motion-reduce:grid-cols-1 motion-reduce:gap-4 motion-reduce:px-6 motion-reduce:md:grid-cols-2 motion-reduce:md:px-10 md:right-10">
+          <div className="absolute inset-y-0 right-4 z-20 hidden w-[min(82vw,380px)] md:right-10 md:block motion-reduce:relative motion-reduce:inset-auto motion-reduce:right-auto motion-reduce:mx-auto motion-reduce:mt-6 motion-reduce:grid motion-reduce:w-full motion-reduce:max-w-[1440px] motion-reduce:grid-cols-1 motion-reduce:gap-4 motion-reduce:px-6 motion-reduce:md:grid-cols-2 motion-reduce:md:px-10">
             {featurePanels.map((panel, index) => (
               <article
                 key={panel.title}
@@ -1054,37 +1137,54 @@ function Index() {
           </div>
         </section>
 
-        <section className="relative flex min-h-screen items-center px-6 py-24 md:px-10 md:py-32">
-          <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-4 md:grid-cols-3">
-            {capabilities.map((c, i) => (
-              <article
-                key={c.title}
-                data-card
-                className={`group relative flex min-h-[420px] flex-col gap-8 rounded-sm p-8 transition-transform duration-500 hover:-translate-y-2 md:p-10 ${
-                  i === 1 ? "bg-[color:var(--mist)]" : "bg-[color:var(--cream-elev)]"
-                }`}
-              >
-                <div className="flex items-start justify-between">
-                  <span className="eyebrow">{c.eyebrow}</span>
-                  <span className="font-mono text-[11px] text-[color:var(--ink)]/50">0{i + 1}</span>
-                </div>
-                <h3 className="text-h2 mt-auto max-w-[13ch]">{c.title}</h3>
-                <p className="max-w-sm text-[14px] leading-[1.55] text-[color:var(--ink)]/75">
-                  {c.body}
-                </p>
-              </article>
-            ))}
-          </div>
-        </section>
-
         <TechnologySection />
 
         <section
           id="benefici"
           ref={horizRef}
-          className="relative min-h-screen bg-[color:var(--cream-elev)] motion-reduce:min-h-0"
+          className="relative bg-[color:var(--cream-elev)] py-20 md:min-h-screen md:py-0 motion-reduce:min-h-0"
         >
-          <div className="sticky top-0 h-[100svh] overflow-hidden motion-reduce:static motion-reduce:h-auto motion-reduce:overflow-visible motion-reduce:py-28">
+          <div className="md:hidden">
+            <div className="px-6">
+              <div className="eyebrow">- 05 / Benefici</div>
+              <h2
+                data-motion-copy
+                className="mt-7 max-w-[9ch] text-[44px] font-light leading-[0.94]"
+              >
+                Più valore, bottiglia dopo bottiglia.
+              </h2>
+            </div>
+            <div className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {benefits.map((benefit, index) => (
+                <article
+                  key={benefit.title}
+                  className={`w-[82vw] max-w-[340px] shrink-0 snap-center overflow-hidden rounded-sm border border-[color:var(--ink)]/12 ${benefit.tone}`}
+                >
+                  <img
+                    src={benefit.image}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                  <div className="p-6">
+                    <div className="font-mono text-[10px] text-[color:var(--stone)]">
+                      {String(index + 1).padStart(2, "0")}
+                    </div>
+                    <h3 className="mt-8 text-[34px] font-light leading-[0.95]">{benefit.title}.</h3>
+                    <p className="mt-5 text-[14px] leading-[1.5] text-[color:var(--ink)]/72">
+                      {benefit.body}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p className="px-6 font-mono text-[9px] uppercase tracking-[0.14em] text-[color:var(--stone)]">
+              Scorri per esplorare
+            </p>
+          </div>
+
+          <div className="sticky top-0 hidden h-[100svh] overflow-hidden md:block motion-reduce:static motion-reduce:h-auto motion-reduce:overflow-visible motion-reduce:py-28">
             <div className="absolute inset-0 opacity-[0.09]">
               <img
                 src={viviWineMotion}
@@ -1095,11 +1195,14 @@ function Index() {
             </div>
             <div className="absolute left-6 top-10 z-20 motion-reduce:relative motion-reduce:left-auto motion-reduce:top-auto motion-reduce:mx-auto motion-reduce:max-w-[1440px] motion-reduce:px-6 motion-reduce:md:px-10 md:left-10">
               <div className="eyebrow">- 05 / Benefici</div>
-              <h2 className="mt-8 max-w-[9ch] text-[clamp(44px,8vw,128px)] font-light leading-[0.9]">
-                Valore in movimento.
+              <h2
+                data-motion-copy
+                className="mt-8 max-w-[9ch] text-[clamp(44px,8vw,128px)] font-light leading-[0.9]"
+              >
+                Più valore, bottiglia dopo bottiglia.
               </h2>
               <p className="mt-5 max-w-[28ch] font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-[color:var(--stone)]">
-                Continua a scorrere verso il basso: il valore avanza in orizzontale.
+                Quattro vantaggi concreti per il servizio al calice.
               </p>
             </div>
 
@@ -1125,8 +1228,9 @@ function Index() {
                       src={b.image}
                       alt=""
                       aria-hidden="true"
-                      loading="eager"
-                      className="size-full scale-105 object-cover transition-transform duration-700 hover:scale-110"
+                      loading="lazy"
+                      data-benefit-image
+                      className="size-full object-cover will-change-transform"
                     />
                     <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,rgba(46,10,22,0.42))]" />
                     <span className="absolute bottom-5 left-5 font-mono text-[11px] text-[color:var(--cream)]/82">
@@ -1152,15 +1256,18 @@ function Index() {
           </div>
         </section>
 
-        <section id="storia" className="relative px-6 py-32 md:px-10 md:py-48">
-          <div className="mx-auto grid max-w-[1440px] grid-cols-12 items-center gap-8">
-            <div className="relative col-span-12 aspect-[4/3] overflow-hidden rounded-sm md:col-span-6">
+        <section id="storia" className="relative px-6 py-20 md:px-10 md:py-48">
+          <div className="mx-auto grid max-w-[1440px] grid-cols-12 items-center gap-x-0 gap-y-8 md:gap-8">
+            <div
+              data-image-reveal
+              className="relative col-span-12 aspect-[4/3] overflow-hidden rounded-sm bg-[color:var(--cream-elev)] md:col-span-6"
+            >
               <div className="absolute inset-0">
                 <img
                   src={viviTeamPhoto}
                   alt="I tre fondatori di VIVI"
                   loading="lazy"
-                  className="size-full object-cover object-center"
+                  className="size-full object-cover object-[58%_50%]"
                 />
               </div>
             </div>
@@ -1202,7 +1309,7 @@ function Index() {
           </div>
         </section>
 
-        <section className="relative bg-[color:var(--cream-elev)] px-6 py-24 md:px-10 md:py-32">
+        <section className="relative bg-[color:var(--cream-elev)] px-6 py-20 md:px-10 md:py-32">
           <div className="mx-auto max-w-[1440px]">
             <div className="eyebrow mb-10">- 07 / Scheda rapida</div>
             <dl className="divide-y divide-[color:var(--border)]">
@@ -1242,9 +1349,9 @@ function Index() {
 
         <section
           id="riconoscimenti"
-          className="relative bg-[color:var(--ink)] px-6 py-24 text-[color:var(--cream)] md:px-10 md:py-36"
+          className="relative bg-[color:var(--ink)] px-6 py-20 text-[color:var(--cream)] md:px-10 md:py-36"
         >
-          <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-8">
+          <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-0 gap-y-8 md:gap-8">
             <div className="col-span-12 md:col-span-5">
               <div className="eyebrow text-[color:var(--cream)]/60">- 08 / Riconoscimenti</div>
               <h2 className="text-display mt-8 max-w-[9ch]">Nel percorso dell'innovazione.</h2>
@@ -1270,9 +1377,9 @@ function Index() {
           </div>
         </section>
 
-        <section id="lista" className="relative px-6 py-32 md:px-10 md:py-48">
+        <section id="lista" className="relative px-6 py-20 md:px-10 md:py-48">
           <div className="mx-auto max-w-[1440px]">
-            <div className="mb-16 max-w-5xl">
+            <div className="mb-12 max-w-5xl md:mb-16">
               <div className="eyebrow mb-8">- 09 / Lista d'attesa</div>
               <RevealText text="Parliamo del tuo locale." as="h2" className="text-display" />
               <p className="mt-7 max-w-3xl text-[16px] leading-[1.65] text-[color:var(--ink)]/76">
@@ -1389,7 +1496,7 @@ function Index() {
         </section>
 
         <footer className="relative overflow-hidden bg-[color:var(--ink)] px-6 pt-24 text-[color:var(--cream)] md:px-10">
-          <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-8 pb-20">
+          <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-0 gap-y-8 pb-20 md:gap-8">
             <div className="col-span-12 space-y-6 md:col-span-5">
               <div className="eyebrow text-[color:var(--cream)]/60">VIVI S.R.L.</div>
               <h3 className="text-h2 max-w-[15ch]">Innovazione italiana per il vino al calice.</h3>

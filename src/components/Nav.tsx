@@ -60,24 +60,32 @@ export function Nav() {
             ))}
           </div>
 
-          <button
-            type="button"
-            aria-label={open ? "Chiudi menu" : "Apri menu"}
-            aria-expanded={open}
-            onClick={() => setOpen((value) => !value)}
-            className="relative grid size-10 place-items-center rounded-full border border-current/70 transition-transform duration-500 hover:scale-105"
-          >
-            <span
-              className={`absolute h-px w-4 bg-current transition-transform duration-500 ${
-                open ? "translate-y-0 rotate-45" : "-translate-y-1.5"
-              }`}
-            />
-            <span
-              className={`absolute h-px w-4 bg-current transition-transform duration-500 ${
-                open ? "translate-y-0 -rotate-45" : "translate-y-1.5"
-              }`}
-            />
-          </button>
+          <div className="flex items-center gap-2 md:gap-3">
+            <a
+              href="#lista"
+              className="hidden min-h-10 items-center rounded-full border border-current/45 px-4 font-mono text-[9px] uppercase tracking-[0.14em] transition-colors hover:bg-current hover:text-[color:var(--menu-brown)] md:inline-flex"
+            >
+              Richiedi demo
+            </a>
+            <button
+              type="button"
+              aria-label={open ? "Chiudi menu" : "Apri menu"}
+              aria-expanded={open}
+              onClick={() => setOpen((value) => !value)}
+              className="relative grid size-10 place-items-center rounded-full border border-current/70 transition-transform duration-500 hover:scale-105"
+            >
+              <span
+                className={`absolute h-px w-4 bg-current transition-transform duration-500 ${
+                  open ? "translate-y-0 rotate-45" : "-translate-y-1.5"
+                }`}
+              />
+              <span
+                className={`absolute h-px w-4 bg-current transition-transform duration-500 ${
+                  open ? "translate-y-0 -rotate-45" : "translate-y-1.5"
+                }`}
+              />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -96,7 +104,7 @@ export function Nav() {
                   href={link.href}
                   tabIndex={open ? 0 : -1}
                   onClick={() => setOpen(false)}
-                  className={`block origin-left text-[clamp(34px,5vw,72px)] font-medium leading-[1.05] tracking-[-0.02em] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:translate-x-3 ${
+                  className={`block origin-left text-[clamp(34px,5vw,72px)] font-medium leading-[1.05] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:translate-x-3 ${
                     open ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
                   }`}
                   style={{ transitionDelay: open ? `${160 + index * 75}ms` : "0ms" }}
