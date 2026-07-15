@@ -24,25 +24,25 @@ gsap.registerPlugin(ScrollTrigger);
 const benefits = [
   {
     title: "Primo calice",
-    body: "Pressione, ossigenazione e temperatura restano controllate per servire ogni calice con la stessa cura.",
+    body: "Dal primo servizio all'ultimo, pressione, ossigenazione e temperatura restano sotto controllo.",
     image: viviDevicePour,
     tone: "bg-[color:var(--cream)]",
   },
   {
     title: "Meno sprechi",
-    body: "La bottiglia può continuare a generare valore invece di fermarsi dopo l'apertura.",
+    body: "Una bottiglia aperta resta una proposta da servire, non un valore da lasciare in cantina.",
     image: viviWasteReduction,
     tone: "bg-[color:var(--mist)]",
   },
   {
     title: "Più rotazione",
-    body: "Il vino al calice diventa una proposta più ampia, sostenibile e facile da raccontare.",
+    body: "Più etichette al calice danno respiro alla carta vini e nuove occasioni al servizio.",
     image: viviForumRotation,
     tone: "bg-[color:var(--cream-elev)]",
   },
   {
     title: "Clienti fedeli",
-    body: "Forum Vinarium rende visibile l'esperienza e invita il cliente a tornare per completarla.",
+    body: "Forum Vinarium accompagna la scelta e dà al cliente un motivo concreto per tornare.",
     image: viviForumLoyalty,
     tone: "bg-[color:var(--cream)]",
   },
@@ -82,19 +82,19 @@ const featurePanels = [
   {
     image: viviDevicePour,
     title: "Ogni calice come fosse il primo",
-    body: "Magister Bibendi lavora sulla conservazione dopo l'apertura, puntando a mantenere continuità calice dopo calice.",
+    body: "Magister Bibendi protegge il servizio dopo l'apertura, per offrire la stessa cura dal primo calice all'ultimo.",
     position: "top-[12%] md:top-[16%]",
   },
   {
     image: viviDeviceReference,
     title: "Mescita automatizzata",
-    body: "Il sistema permette di servire più calici dalla stessa bottiglia, con controllo e ripetibilità nel tempo.",
+    body: "Il personale serve più calici dalla stessa bottiglia con un gesto controllato e ripetibile.",
     position: "top-[28%] md:top-[30%]",
   },
   {
     image: viviForumAppUi,
     title: "Forum Vinarium",
-    body: "L'applicazione mostra vini ricondizionati, calici disponibili e consigli di degustazione per rendere l'esperienza memorabile.",
+    body: "L'applicazione riunisce vini disponibili, calici restanti e consigli di degustazione in un'unica vista.",
     position: "top-[44%] md:top-[46%]",
   },
   {
@@ -259,9 +259,8 @@ function TechnologySection() {
             className="text-display"
           />
           <p className="max-w-xl text-[15px] leading-[1.6] text-[color:var(--cream)]/70">
-            La tecnologia non è solo conservazione: è un sistema modulare che può cambiare scocche,
-            materiali, aghi e ugelli per adattarsi al tipo di servizio e al posizionamento del
-            locale.
+            Il sistema unisce conservazione e progettazione modulare. Scocche, materiali, aghi e
+            ugelli possono adattarsi al servizio e all'identità del locale.
           </p>
         </div>
         <div className="col-span-12 lg:col-span-7">
@@ -881,8 +880,7 @@ function Index() {
             <div className="relative z-20 grid gap-5 md:grid-cols-[1fr_auto_1fr] md:items-end">
               <div data-hero-meta className="max-w-[430px]">
                 <p className="text-[17px] font-medium leading-[1.12] text-[color:var(--ink)]/92 md:text-[24px]">
-                  Tecnologia italiana per servire più vini al calice, preservare le bottiglie aperte
-                  e ridurre gli sprechi.
+                  Più vini al calice, meno sprechi e più valore da ogni bottiglia aperta.
                 </p>
                 <div className="mt-4 flex flex-wrap items-center gap-3 md:mt-5">
                   <a
@@ -1279,12 +1277,13 @@ function Index() {
                 className="text-display"
               />
               <p className="text-[15px] leading-[1.6] text-[color:var(--ink)]/80">
-                VIVI sviluppa soluzioni per il vino e la ristorazione attraverso tecnologie nate da
-                studi universitari e dalla passione di tre fondatori irpini.
+                VIVI nasce in Irpinia dall'incontro tra ricerca universitaria, cultura del vino e
+                servizio di sala. Tre fondatori trasformano questo incontro in strumenti per la
+                ristorazione.
               </p>
               <p className="text-[15px] leading-[1.6] text-[color:var(--ink)]/80">
-                La missione è ridurre gli sprechi, aumentare la percezione del valore del prodotto
-                vinicolo e rendere l'esperienza enologica più accessibile, sostenibile e memorabile.
+                Progettiamo un servizio che aiuta i locali a proporre più etichette con meno
+                sprechi, senza togliere al vino il suo tempo e alla sala il suo gesto.
               </p>
               <div className="grid gap-3">
                 {teamSupport.map(([title, body]) => (
@@ -1354,7 +1353,9 @@ function Index() {
           <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-0 gap-y-8 md:gap-8">
             <div className="col-span-12 md:col-span-5">
               <div className="eyebrow text-[color:var(--cream)]/60">- 08 / Riconoscimenti</div>
-              <h2 className="text-display mt-8 max-w-[9ch]">Nel percorso dell'innovazione.</h2>
+              <h2 className="text-display mt-8 max-w-[9ch]">
+                I percorsi che hanno dato forma a VIVI.
+              </h2>
             </div>
             <div className="col-span-12 grid gap-4 md:col-span-7 md:grid-cols-2">
               {awards.map(([name, body], index) => (
@@ -1383,9 +1384,9 @@ function Index() {
               <div className="eyebrow mb-8">- 09 / Lista d'attesa</div>
               <RevealText text="Parliamo del tuo locale." as="h2" className="text-display" />
               <p className="mt-7 max-w-3xl text-[16px] leading-[1.65] text-[color:var(--ink)]/76">
-                La lista d'attesa raccoglie i locali interessati a ricevere aggiornamenti dedicati,
-                formazione gratuita, supporto tecnico nelle fasi iniziali e una valutazione
-                dell'introduzione di questa esperienza nella propria zona.
+                Raccontaci la tua carta vini, la rotazione delle bottiglie e gli obiettivi del
+                servizio. Ti risponderemo con aggiornamenti, formazione iniziale e una valutazione
+                dedicata dell'introduzione di VIVI nel tuo locale.
               </p>
             </div>
 
@@ -1478,7 +1479,7 @@ function Index() {
                 className="text-hero mx-auto max-w-[14ch]"
               />
               <p className="mx-auto mt-8 max-w-xl text-[15px] leading-[1.55] text-[color:var(--ink)]/80">
-                Scrivici per entrare nella lista, richiedere una dimostrazione o valutare Magister
+                Parlaci della tua carta vini e del servizio al calice. Valuteremo insieme Magister
                 Bibendi e Forum Vinarium per il tuo ristorante, locale vino o enoteca.
               </p>
               <a
