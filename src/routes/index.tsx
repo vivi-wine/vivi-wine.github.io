@@ -8,15 +8,15 @@ import { RevealText } from "@/components/RevealText";
 import viviDeviceExploded from "@/assets/vivi/generated/vivi-device-exploded-premium.webp";
 import viviDevicePour from "@/assets/vivi/generated/vivi-device-pour-behind-bottle.webp";
 import viviDeviceReference from "@/assets/vivi/generated/vivi-device-reference.jpg";
-import viviForumAppUi from "@/assets/vivi/generated/vivi-forum-app-ui-styled-v2.webp";
+import viviForumAppUi from "@/assets/vivi/generated/vivi-forum-app-ui-generic.webp";
 import viviForumLoyalty from "@/assets/vivi/generated/vivi-forum-loyalty-styled.webp";
 import viviForumRotation from "@/assets/vivi/generated/vivi-forum-rotation-styled.webp";
 import viviLaunchPilot from "@/assets/vivi/generated/vivi-launch-pilot-styled.webp";
-import viviMissionAppCellar from "@/assets/vivi/generated/vivi-mission-app-cellar-styled.webp";
+import viviMissionAppCellar from "@/assets/vivi/generated/vivi-mission-app-cellar-generic.webp";
 import viviServiceTraining from "@/assets/vivi/generated/vivi-service-training-styled.webp";
 import viviSupportStatus from "@/assets/vivi/generated/vivi-support-status-styled.webp";
 import viviTeamPhoto from "@/assets/vivi/generated/vivi-team-real-founders.jpeg";
-import viviWasteReduction from "@/assets/vivi/generated/vivi-waste-reduction-styled.webp";
+import viviWasteReduction from "@/assets/vivi/generated/vivi-waste-reduction-generic.webp";
 import viviWineMotion from "@/assets/vivi/generated/vivi-wine-motion-premium.webp";
 
 gsap.registerPlugin(ScrollTrigger);
