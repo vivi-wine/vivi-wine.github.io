@@ -1078,7 +1078,11 @@ function Index() {
                       src={panel.image}
                       alt={panel.title}
                       loading={index === 0 ? "eager" : "lazy"}
-                      className="size-full object-cover"
+                      className={`size-full ${
+                        index === 0
+                          ? "object-cover object-[45%_50%]"
+                          : "bg-[color:var(--menu-brown)] object-contain"
+                      }`}
                     />
                   </div>
                   <div className="mt-5 grid grid-cols-[42px_1fr] gap-3">
@@ -1109,8 +1113,10 @@ function Index() {
                 src={panel.image}
                 alt=""
                 aria-hidden={index !== 0}
-                className={`absolute inset-0 size-full object-cover will-change-transform motion-reduce:relative motion-reduce:inset-auto motion-reduce:aspect-[16/10] motion-reduce:h-auto motion-reduce:rounded-sm motion-reduce:border motion-reduce:border-[color:var(--cream)]/12 ${
-                  index === 0 ? "object-[45%_50%]" : "object-center"
+                className={`absolute inset-0 size-full will-change-transform motion-reduce:relative motion-reduce:inset-auto motion-reduce:aspect-[16/10] motion-reduce:h-auto motion-reduce:rounded-sm motion-reduce:border motion-reduce:border-[color:var(--cream)]/12 ${
+                  index === 0
+                    ? "object-cover object-[45%_50%]"
+                    : "bg-[color:var(--menu-brown)] object-contain"
                 }`}
               />
             ))}
@@ -1219,9 +1225,9 @@ function Index() {
                 <article
                   key={b.title}
                   data-benefit-panel
-                  className={`grid h-[66vh] w-[82vw] shrink-0 grid-rows-[1fr_auto] overflow-hidden rounded-sm border border-[color:var(--ink)]/12 shadow-[0_28px_90px_rgba(52,24,34,0.16)] motion-reduce:h-auto motion-reduce:w-auto md:w-[clamp(390px,36vw,580px)] ${b.tone}`}
+                  className={`grid w-[82vw] shrink-0 grid-rows-[auto_auto] overflow-hidden rounded-sm border border-[color:var(--ink)]/12 shadow-[0_28px_90px_rgba(52,24,34,0.16)] motion-reduce:w-auto md:w-[clamp(390px,36vw,580px)] ${b.tone}`}
                 >
-                  <div className="relative overflow-hidden">
+                  <div className="relative aspect-[4/3] overflow-hidden">
                     <img
                       src={b.image}
                       alt=""
